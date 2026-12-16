@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de la Iglesia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152a7a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Sistema administrativo personal de una iglesia: reportes ministeriales, finanzas y actividades, con años que se cierran y se conservan como historial. Incluye respaldo y restauración. Diseño para celular con menú inferior azul y trigo.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f8fc;--card:#fff;--ink:#15213d;--azul:#152a7a;--trigo:#e5a50a;--line:#c9d1e6;--aviso:#fff3cd;--rojo:#9b1c1c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1426;--card:#172039;--ink:#eef1fa;--azul:#a9baff;--line:#34406a;--aviso:#4a3d10;--rojo:#ff9b9b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--card:#172039;--ink:#eef1fa;--azul:#a9baff;--line:#34406a;--aviso:#4a3d10;--rojo:#ff9b9b;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:84px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:4px solid var(--trigo);background:var(--card)}
+header b{display:block;color:var(--azul);line-height:1.2}
+header small{opacity:.75}
+header select{font:inherit;font-weight:700;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main,#aviso,#sub{max-width:44rem;margin:auto;padding:0 14px}
+#sub{display:flex;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:4px}
+button{font:inherit;font-weight:600;padding:10px 12px;border-radius:8px;border:1px solid var(--azul);background:var(--card);color:var(--azul)}
+#sub button{white-space:nowrap;border-radius:99px}
+button[aria-selected="true"],.main{background:var(--azul);color:var(--bg)}
+.main{width:100%;margin-top:12px}
+.sec{border-color:var(--rojo);color:var(--rojo)}
+#menu{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#menu button{flex:1;border:0;border-radius:0;padding:8px 2px;font-size:.8rem;background:var(--card);color:var(--ink);opacity:.7}
+#menu button span{display:block;font-size:1.3rem}
+#menu button[aria-selected="true"]{opacity:1;color:var(--azul);box-shadow:inset 0 3px var(--trigo)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+h2{color:var(--azul);font-size:1.15rem;margin:0 0 6px}
+.al{background:var(--aviso);border-radius:8px;padding:8px 10px;margin:10px 0 0}
+.rojo{color:var(--rojo)}
+.ok{font-weight:600;margin:12px 0 0}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.sub{opacity:.8;margin:0 0 8px}
+main label{display:block;margin-top:10px}
+main input,main select,main textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+main input[type=checkbox],main input[type=radio]{width:auto;margin-right:6px}
+.lock header,.lock #menu,.lock #sub{display:none}
+.tabs{display:flex;gap:6px;margin-top:12px}.tabs button{flex:1}
+.lst{list-style:none;padding:0;margin:10px 0}.lst li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.lst button{padding:6px 10px;font-size:.85rem}
+.txt{white-space:pre-wrap;margin:4px 0 10px}
+.r{text-align:right;white-space:nowrap}.kpi td{font-size:1.05rem}.neg{color:var(--rojo)}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:700;background:var(--trigo);color:#15213d}.pill.ok2{background:#cfe8d5}.pill.mal{background:#f5c6c6}
+.moneda{display:flex;align-items:center;gap:4px}.moneda input{min-width:0}
+#dz_tab td,#dz_tab th{padding:4px 3px}#dz_tab td:first-child{text-align:center;width:2.4rem}#dz_tab td:last-child{width:8.5rem}
+.cal{table-layout:fixed;margin:8px 0}.cal th{text-align:center;border:0;padding:2px;font-size:.8rem;opacity:.7}.cal td{border:0;padding:2px;text-align:center}
+.dia{width:100%;min-height:44px;padding:4px 0;border-radius:8px;border:1px solid var(--line);position:relative;font-weight:600;color:var(--ink)}
+.dia.ev{background:rgba(229,165,10,.38);border-color:var(--trigo)}.dia.hoy{box-shadow:inset 0 0 0 2px var(--azul)}.dia.sel{outline:3px solid var(--azul);outline-offset:1px}
+.dia .pt{position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--azul)}
+.mhead{width:100%;text-align:left;display:flex;justify-content:space-between;margin-top:8px}
+.evl{list-style:none;padding:0;margin:8px 0}.evl>li{border-bottom:1px solid var(--line);padding:8px 0}.evl .fila{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.evl .fila>div:last-child{display:flex;flex-direction:column;gap:4px}
+.panel{border:2px solid var(--azul);border-radius:10px;padding:10px;margin:10px 0;background:var(--bg)}
+.tot{font-size:1.1rem;background:var(--card);border:2px solid var(--trigo);border-radius:8px;padding:10px;text-align:center}
+</style>
+</head>
+<body>
+<header><div><b>Iglesia de Dios de la Profecía en Pajarito</b><small>Sistema administrativo</small></div><label>Año <select id="anio"></select></label></header>
+<div id="aviso"></div>
+<div id="sub"></div>
+<main id="vista"></main>
+<nav id="menu"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='iglesiaApp',hoy=()=>new Date().toISOString().slice(0,10);
+const descargas=window.claude?.use?claude.use('downloads'):Promise.resolve(null);
+
+/* ===== 1. ALMACENAMIENTO (todo pasa por aquí) =====
+   DB.anios  -> estado de cada año (abierto / cerrado)
+   DB.datos  -> { "modulo": { "2026": {...}, "2027": {...} } }  cada módulo, cada año, su propio cajón */
+const nuevo=()=>({app:'iglesia-app',v:1,creado:hoy(),respaldo:'',anios:{},datos:{}});
+let DB,okGuardar=true,pendiente=null;
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){try{DB=JSON.parse(raw)}catch(e){try{localStorage.setItem(KEY+'_danado',raw)}catch(x){}}}
+}catch(e){}
+if(!DB||DB.app!=='iglesia-app')DB=nuevo();
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));okGuardar=true}catch(e){okGuardar=false}};
+const yr=new Date().getFullYear();
+if(!DB.anios[yr])DB.anios[yr]={estado:'abierto'};
+guardar();
+try{navigator.storage?.persist?.()}catch(e){}
+const anios=()=>Object.keys(DB.anios).sort();
+let anio=String(yr),menu='reportes',sub='jovenes',msg='',confirmar='';
+const Datos={
+  leer:(m,a=anio)=>(DB.datos[m]&&DB.datos[m][a])||null,
+  escribir(m,v,a=anio){
+    if(DB.anios[a].estado==='cerrado')throw new Error('Año cerrado');
+    (DB.datos[m]??={})[a]=v;guardar();
+  }
+};
+
+/* ===== 2. MENÚS (para agregar un módulo basta una línea aquí) ===== */
+const MENUS=[
+ {id:'reportes',n:'Reportes',i:'📋',subs:[
+  ['jovenes','Jóvenes','Cosecha Joven: informe personal, consolidado, datos de la iglesia, actividades, trimestres, PDF y WhatsApp.'],
+  ['damas','Damas','Actividades, participantes, reuniones, asistencia, testimonios, visitas, metas y resultados.'],
+  ['caballeros','Caballeros','Reuniones, asistencia, actividades, visitas, testimonios, participantes y resultados.'],
+  ['crecimiento','Grupo de Crecimiento','Grupo, líder, ubicación, participantes, asistencia, nuevos, reuniones, visitas y resultados.'],
+  ['otro','Otro','Reportes con campos, números, fechas y tablas que tú mismo creas.']]},
+ {id:'finanzas',n:'Finanzas',i:'💰',subs:[
+  ['ingresos','Ingresos','Fecha, concepto, categoría, monto y forma de recepción.'],
+  ['egresos','Egresos','Cada gasto registrado por separado: en qué y a quién se pagó.'],
+  ['diezmos','Diezmos','Total por mes, comparación entre meses y acumulado del año.'],
+  ['resumen','Resumen','Totales automáticos, balance disponible y resumen anual.']]},
+ {id:'actividades',n:'Actividades',i:'📅',subs:[
+  ['calendario','Calendario','Los doce meses del año, con vista mensual y anual.'],
+  ['servicios','Servicios','Nombre, fecha, hora, responsable y ministerio.'],
+  ['campanas','Campañas','Inicio, fin, predicador, objetivo y lugar.'],
+  ['especiales','Especiales','Retiros, congresos, aniversarios, encuentros y más.']]},
+ {id:'ajustes',n:'Ajustes',i:'⚙️',subs:[['cuenta','Mi cuenta'],['usuarios','Usuarios'],['respaldo','Respaldo'],['anios','Años']]}
+];
+
+/* ===== 3. PANTALLAS ===== */
+const dias=()=>DB.respaldo?Math.floor((Date.now()-new Date(DB.respaldo))/864e5):null;
+const caja=(t,h)=>`<section class="card"><h2>${t}</h2>${h}</section>`;
+const conf=(txt,si)=>`<div class="al"><p>${txt}</p><button class="main" data-a="${si}">Sí, continuar</button><button class="main" data-a="no">No, cancelar</button></div>`;
+const VISTAS={
+ 'ajustes.anios':()=>{
+  const A=DB.anios[anio],filas=anios().map(a=>`<tr><td>${a}</td><td>${DB.anios[a].estado==='cerrado'?'🔒 Cerrado '+esc(DB.anios[a].cerrado||''):'Abierto'}</td></tr>`).join('');
+  return caja('Años de la iglesia',
+   `<p class="sub">Cada año guarda sus propios registros. Al cerrarlo queda como historial: se puede consultar, pero no modificar por accidente.</p>
+    <table>${filas}</table>
+    ${A.estado==='abierto'?`<button class="main" data-a="cerrar">Cerrar el año ${anio}</button>`:`<button class="main sec" data-a="reabrir">Reabrir el año ${anio}</button>`}
+    <button class="main" data-a="abrirsig">Abrir el año ${+anios().pop()+1}</button>`
+   +(confirmar==='cerrar'?`<div class="al"><p>Se descargará una copia protegida y el año ${anio} quedará cerrado. No se borra nada, y se abre el año ${+anio+1}.</p><label>Contraseña de la copia (mínimo 6)<input id="bk_p" type="password" autocomplete="new-password"></label><label>Repetir contraseña<input id="bk_p2" type="password" autocomplete="new-password"></label><button class="main" data-a="cerrar-si">Sí, continuar</button><button class="main" data-a="no">No, cancelar</button></div>`:'')
+   +(confirmar==='reabrir'?conf(`El año ${anio} volverá a poder modificarse.`,'reabrir-si'):''));
+ }
+};
+function pintar(){
+  DB.usuarios??=[];yo=DB.usuarios.find(u=>u.id===yo?.id)||null;if(yo&&!yo.rol)yo=null;
+  document.body.classList.toggle('lock',!yo);
+  if(!yo){$('aviso').innerHTML='';$('menu').innerHTML='';$('sub').innerHTML='';$('vista').innerHTML=vAcceso();return}
+  const A=DB.anios[anio];
+  $('anio').innerHTML=anios().map(a=>`<option${a===anio?' selected':''}>${a}</option>`).join('');
+  const d=dias();let av='';
+  if(!okGuardar)av+='<p class="al rojo">No se pudo guardar en este navegador. Descarga un respaldo ahora.</p>';
+  if(A.estado==='cerrado')av+=`<p class="al">🔒 El año ${anio} está cerrado: solo consulta.</p>`;
+  if(toca())av+='<p class="al">Es momento de tu copia de seguridad trimestral. <button class="sec" data-a="irrespaldo">Hacer la copia ahora</button></p>';
+  $('aviso').innerHTML=av;
+  const MV=menusV();
+  $('menu').innerHTML=MV.map(m=>`<button data-m="${m.id}" aria-selected="${m.id===menu}"><span>${m.i}</span>${m.n}</button>`).join('');
+  if(!MV.find(x=>x.id===menu))menu=MV[0].id;
+  const M=MV.find(x=>x.id===menu);if(!M.subs.find(s=>s[0]===sub))sub=M.subs[0][0];
+  const S=M.subs.find(s=>s[0]===sub);
+  $('sub').innerHTML=M.subs.map(s=>`<button data-s="${s[0]}" aria-selected="${s[0]===S[0]}">${s[1]}</button>`).join('');
+  const v=VISTAS[menu+'.'+S[0]];
+  $('vista').innerHTML=(pdfNota?(pdfNota=false,'<p class="al">Si la app muestra «Permission not granted», el problema es el permiso de descargas de la app instalada: ve a Ajustes del teléfono › Aplicaciones › esta app › Permisos y permite Archivos o Almacenamiento. Mientras tanto puedes usar «Copiar para WhatsApp».</p>'):'')+(msg?`<p class="ok" role="status">${esc(msg)}</p>`:'')+(v?v():caja(S[1],`<p>${S[2]}</p><p class="sub">Módulo en preparación. Lo desarrollamos en un paso próximo.${menu==='reportes'&&S[0]==='jovenes'?' Tu archivo actual de Cosecha Joven no se ha tocado.':''}</p>`));
+}
+
+/* ===== 4. ACCIONES ===== */
+const abrirAnio=a=>{if(!DB.anios[a])DB.anios[a]={estado:'abierto'}};
+const ACC={
+ cerrar(){confirmar='cerrar'},
+ async 'cerrar-si'(){
+  const pw=leerClaveCopia();if(!pw)return;
+  confirmar='';
+  if(!(await respaldar(pw))){msg='No se cerró el año porque no se pudo guardar la copia.';return}
+  DB.anios[anio]={estado:'cerrado',cerrado:hoy()};
+  const sig=String(+anio+1);abrirAnio(sig);anio=sig;guardar();
+  msg='Año cerrado y respaldado. Ahora trabajas en '+sig+'.';
+ },
+ reabrir(){confirmar='reabrir'},
+ 'reabrir-si'(){confirmar='';DB.anios[anio]={estado:'abierto'};guardar();msg='Año '+anio+' reabierto.'},
+ abrirsig(){const s=String(+anios().pop()+1);abrirAnio(s);guardar();anio=s;msg='Año '+s+' abierto.'}
+};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  msg=b.dataset.a?msg:'';
+  if(b.dataset.m){menu=b.dataset.m;sub=menusV().find(x=>x.id===menu).subs[0][0];confirmar=''}
+  else if(b.dataset.s){sub=b.dataset.s;confirmar=''}
+  else if(b.dataset.a){msg='';const [k,...r]=b.dataset.a.split('|');await ACC[k](r.join('|'))}
+  pintar();
+});
+/* ===== DESCARGAS: todo informe sale en PDF ===== */
+/* Dentro de un APK (WebView) la descarga directa depende del envoltorio; por eso primero se intenta
+   el menú Compartir del teléfono (WhatsApp, Guardar en Archivos/Descargas, Drive), y si no existe, la descarga. */
+let pdfNota=false;
+const enApp=/; wv\)|AppsGeyser/i.test(navigator.userAgent)||location.protocol==='file:';
+async function archivo(nombre,blob){
+  const dl=await descargas;
+  if(dl)return dl.save({filename:nombre,data:blob});
+  if(enApp)try{
+    const f=new File([blob],nombre,{type:blob.type||'application/octet-stream'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nombre});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  if(enApp)pdfNota=true;
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+async function pdf(titulo,sub,secs,nombre,firma=true){
+  const doc=new jspdf.jsPDF(),L=x=>String(x??'').replace(/[^\n\x20-\xFF]/g,'');
+  doc.setFont('helvetica','bold').setFontSize(18).text('Iglesia de Dios de la Profecía en Pajarito',105,18,{align:'center'});
+  doc.setFont('helvetica','normal').setFontSize(12).text(L(titulo),105,26,{align:'center'});
+  doc.text(L(sub),105,32,{align:'center'});
+  let y=42;
+  for(const [t,h,f] of secs){
+    if(y>255){doc.addPage();y=18}
+    doc.setFontSize(12).text(L(t),14,y);
+    doc.autoTable({startY:y+3,head:[h.map(L)],body:f.map(l=>l.map(L)),theme:'grid',headStyles:{fillColor:[21,42,122]}});
+    y=doc.lastAutoTable.finalY+10;
+  }
+  if(firma){
+    if(y>265){doc.addPage();y=18}
+    doc.text('Firma: ______________     Fecha: ______________',14,y+8);
+  }
+  await archivo(nombre,doc.output('blob'));
+}
+const copiar=async(t,ok,no)=>{try{await navigator.clipboard.writeText(t);msg=ok}catch(e){msg=no}};
+
+/* ===== MÓDULO JÓVENES (Cosecha Joven) ===== */
+const MOD='reportes.jovenes',T=['Enero a marzo','Abril a junio','Julio a septiembre','Octubre a diciembre'];
+const DATOS=[['area','Área n.º'],['distrito','Distrito n.º'],['iglesia','Iglesia local'],['director','Director(a) local'],['tel','Teléfono / WhatsApp'],['pasado','Jóvenes el trimestre pasado'],['activos','Jóvenes activos este trimestre'],['nuevos','Nuevos integrados'],['desc','Jóvenes descarriados'],['cultos','Cultos celebrados este trimestre'],['asist','Promedio de asistencia en los cultos'],['comun','¿Celebró servicio comunitario?'],['caplider','Capítulos leídos por el líder'],['reun','Reuniones realizadas'],['nobaut','Total de miembros no bautizados'],['meta','Meta de jóvenes ganados próximo trimestre']];
+const ACT=['Servicio juvenil','Avivamientos','Retiros / Encuentros'],REC=[['campo','Recreación campo'],['rios','Recreación ríos'],['social','Proyectos sociales'],['peajes','Peajes bíblicos']];
+let jt=Math.floor(new Date().getMonth()/3),jp='joven',jf={},jsal='',jwt='';
+const bucket=(a=anio)=>Datos.leer(MOD,a)||{r:{},d:{}};
+const ro=()=>DB.anios[anio].estado==='cerrado';
+const per=()=>T[jt]+' '+anio;
+const lineas=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function jrep(){
+  const b=bucket(),d=b.d[T[jt]]||{},r=Object.values(b.r).filter(x=>x.p===per());
+  const suma=k=>r.reduce((t,x)=>t+(+x[k]||0),0);
+  const nombres=[...r.map(x=>x.n),...lineas(d.nombres)];
+  const testi=[...r.filter(x=>x.t).map(x=>x.n+': '+x.t),...lineas(d.testi)];
+  const cap=suma('c')+(+d.caplider||0);
+  const val=k=>k==='nobaut'&&!d[k]?r.filter(x=>x.b==='No').length:(d[k]||'');
+  const num=a=>a.map((x,i)=>[i+1,x]);
+  const sec=[
+   ['Datos de la iglesia local',['Dato','Valor'],[...DATOS.map(([k,n])=>[n,val(k)]),['Total capítulos leídos',cap]]],
+   ['Actividades realizadas',['Actividad','Dentro del templo','Fuera del templo'],ACT.map((a,i)=>[a,d['d'+i]||'',d['f'+i]||''])],
+   ['Actividades recreativas',['Actividad','Valor'],REC.map(([k,n])=>[n,d[k]||''])],
+   ['Resumen de informes juveniles',['Dato','Total'],[['Retiros / Ayunos',suma('r')],['Visitas hechas',suma('v')],['Capítulos leídos por jóvenes',suma('c')],['Jóvenes que recibieron sanidad',r.filter(x=>x.s==='Sí').length]]],
+   ['Informe: nombres',['N.º','Nombre'],num(nombres)],
+   ['Testimonio juvenil',['N.º','Testimonio'],num(testi)],
+   ['Áreas donde desean servir',['Joven','Área'],r.filter(x=>x.a).map(x=>[x.n,x.a])]];
+  return {sec,nombres,testi,cap,d};
+}
+function vJovenes(){
+  const {sec,nombres,testi,cap,d}=jrep(),R=ro()?' disabled':'';
+  const f=k=>esc(jf[k]||''),op=(k,o)=>'<option value="">Elige</option>'+o.map(x=>`<option${jf[k]===x?' selected':''}>${x}</option>`).join('');
+  const tabs=[['joven','Soy joven'],['lider','Soy líder'],['rep','Reporte']];
+  let h=`<label>Trimestre de ${anio}<select id="jtri">${T.map((t,i)=>`<option value="${i}"${i===jt?' selected':''}>${t}</option>`).join('')}</select></label>
+  <div class="tabs">${tabs.map(([k,n])=>`<button data-a="jtab-${k}" aria-selected="${jp===k}">${n}</button>`).join('')}</div>`;
+  const dk=(k,n)=>`<label>${n}<input data-k="${k}" value="${esc(d[k])}"${R}></label>`;
+  if(jp==='joven')h+=`<section class="card"><h2>MI INFORME PERSONAL</h2>
+  <label>Nombre completo<input id="j_n" value="${f('n')}"></label>
+  <label>Retiros / Ayunos<input id="j_r" type="number" min="0" value="${f('r')}"></label>
+  <label>¿Bautizado en agua?<select id="j_b">${op('b',['Sí','No'])}</select></label>
+  <div class="dos"><label>Capítulos leídos<input id="j_c" type="number" min="0" value="${f('c')}"></label><label>Visitas hechas<input id="j_v" type="number" min="0" value="${f('v')}"></label></div>
+  <label>¿Recibiste alguna sanidad este trimestre?<select id="j_s">${op('s',['Sí','No'])}</select></label>
+  <label>Testimonio (opcional)<textarea id="j_t" rows="3">${f('t')}</textarea></label>
+  <label>¿En qué área te gustaría servir?<input id="j_a" value="${f('a')}" placeholder="Danza, teatro, música, multimedia…"></label>
+  <button class="main" data-a="jcopiar">Copiar mi informe</button>${jsal?`<textarea rows="6" readonly>${esc(jsal)}</textarea>`:''}</section>`;
+  if(jp==='lider')h+=`<section class="card"><h2>Informe</h2>
+  <label>Pega aquí los mensajes de los jóvenes<textarea id="j_pegar" rows="4"${R}></textarea></label>
+  <button class="main" data-a="jagregar"${R}>Agregar informes</button>
+  <label>Agregar otros nombres (uno por línea)<textarea data-k="nombres" rows="2"${R}>${esc(d.nombres)}</textarea></label>
+  <ol>${nombres.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <h2>Testimonio juvenil</h2>
+  <label>Agregar otros testimonios (uno por línea)<textarea data-k="testi" rows="3"${R}>${esc(d.testi)}</textarea></label>
+  <ol>${testi.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <h2>Datos de la iglesia local</h2>${DATOS.map(([k,n])=>dk(k,n)).join('')}<p><b>Total capítulos leídos: ${cap}</b></p>
+  <h2>Actividades realizadas</h2><table><tr><th>Actividad</th><th>Dentro</th><th>Fuera</th></tr>${ACT.map((a,i)=>`<tr><td>${a}</td><td><input type="number" min="0" data-k="d${i}" value="${esc(d['d'+i])}"${R}></td><td><input type="number" min="0" data-k="f${i}" value="${esc(d['f'+i])}"${R}></td></tr>`).join('')}</table>
+  <h2>Actividades recreativas</h2>${REC.map(([k,n])=>dk(k,n)).join('')}
+  <h2>Traer datos del archivo anterior</h2><label>Archivo de respaldo de Cosecha Joven (.json)<input id="jimp" type="file" accept=".json,application/json"${R}></label></section>`;
+  if(jp==='rep')h+=`<section class="card"><button class="main" data-a="jpdf">Descargar PDF</button>
+  <button class="main" data-a="jwa">Copiar reporte para WhatsApp</button>${jwt?`<textarea rows="8" readonly>${esc(jwt)}</textarea>`:''}</section>
+  <h2 style="margin-top:16px">Trimestre: ${esc(per())}</h2>${sec.map(([t,hd,fl])=>`<section class="card"><h2>${t}</h2><table><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr>${fl.map(l=>`<tr>${l.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></section>`).join('')}`;
+  return h;
+}
+VISTAS['reportes.jovenes']=vJovenes;
+function agregar(x){
+  const a=String(x.p).slice(-4);
+  if(!/^\d{4}$/.test(a)||!x.n)return 0;
+  abrirAnio(a);
+  if(DB.anios[a].estado==='cerrado')return 0;
+  const b=bucket(a);b.r[x.p+'|'+String(x.n).toLowerCase()]=x;Datos.escribir(MOD,b,a);return 1;
+}
+Object.assign(ACC,{
+  'jtab-joven'(){jp='joven'},'jtab-lider'(){jp='lider'},'jtab-rep'(){jp='rep'},
+  async jcopiar(){
+    ['n','r','b','c','v','s','t','a'].forEach(k=>jf[k]=$('j_'+k).value.trim());
+    if(!jf.n||!jf.b||!jf.s){msg='Escribe tu nombre y elige Sí o No en las dos preguntas.';return}
+    const x={p:per()};['n','r','b','c','v','s','t','a'].forEach(k=>x[k]=jf[k]);
+    jsal=`Informe de ${x.n} (${x.p})\n#CJ#${JSON.stringify(x)}#FIN#`;
+    await copiar(jsal,'Copiado. Pégalo en el WhatsApp de tu líder.','Copia el texto de abajo y envíalo a tu líder.');
+  },
+  jagregar(){
+    let n=0;
+    for(const m of $('j_pegar').value.matchAll(/#CJ#(\{.*?\})#FIN#/g)){try{n+=agregar(JSON.parse(m[1]))}catch(e){}}
+    msg=n?`${n} informe(s) agregado(s).`:'No se agregó ningún informe. Copia el mensaje completo, hasta #FIN#, y revisa que el año no esté cerrado.';
+  },
+  async jpdf(){
+    try{await pdf('Reporte trimestral Cosecha Joven','Trimestre: '+per(),jrep().sec,`Reporte Cosecha Joven ${per()}.pdf`);msg='PDF listo. Adjúntalo en WhatsApp como documento.'}
+    catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}
+  },
+  async jwa(){
+    jwt='*Iglesia de Dios de la Profecía en Pajarito*\nReporte trimestral Cosecha Joven\n'+per()+jrep().sec.map(([n,h,f])=>'\n\n*'+n+'*\n'+f.map(l=>h.length===3?`${l[0]}: dentro ${l[1]||0}, fuera ${l[2]||0}`:l.join(': ')).join('\n')).join('');
+    await copiar(jwt,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+  }
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='jtri'){jt=+t.value;pintar()}
+  else if(t.dataset.k&&!ro()){
+    const b=bucket(),d=(b.d[T[jt]]??={});d[t.dataset.k]=t.value;Datos.escribir(MOD,b);
+    if(t.dataset.k==='nombres'||t.dataset.k==='testi')pintar();
+  }else if(t.id==='jimp'){
+    const f=t.files[0];t.value='';if(!f)return;
+    try{
+      const p=JSON.parse(await f.text()),o=p&&p.datos;
+      if(p.app!=='cosecha-joven'||!o||!o.r)throw 0;
+      let n=0,s=0;
+      for(const x of Object.values(o.r)){agregar(x)?n++:s++}
+      for(const [pk,dv] of Object.entries(o.d||{})){
+        const a=pk.slice(-4),tri=pk.slice(0,-5);
+        if(!/^\d{4}$/.test(a)||!T.includes(tri))continue;
+        abrirAnio(a);if(DB.anios[a].estado==='cerrado')continue;
+        const b=bucket(a),d=(b.d[tri]??={});
+        for(const [k,v] of Object.entries(dv))if(!d[k])d[k]=v;
+        Datos.escribir(MOD,b,a);
+      }
+      msg=`Se trajeron ${n} informe(s) y los datos de la iglesia. Nada existente se reemplazó.`+(s?` ${s} no se pudieron agregar.`:'');
+    }catch(x){msg='Ese archivo no es un respaldo de Cosecha Joven. No se cambió nada.'}
+    pintar();
+  }
+});
+
+/* ===== USUARIOS Y ACCESO (este teléfono) =====
+   Tres tipos de persona:
+   - super  : Superadministrador (uno solo). Autoriza líderes y administra todo.
+   - lider  : líder registrado con un código de invitación firmado por el propietario. Ve Reportes y lo que el propietario le permitió.
+   - normal : escribe su nombre y entra solo a Reportes. Sin contraseña ni invitación. */
+const AREAS=[['jovenes','Reportes: Jóvenes'],['damas','Reportes: Damas'],['caballeros','Reportes: Caballeros'],['crecimiento','Reportes: Grupo de Crecimiento'],['otro','Reportes: Otro'],['finanzas','Finanzas'],['actividades','Actividades']];
+const CARGOS=['Pastor(a)','Tesorero(a)','Secretario(a)','Líder de Jóvenes','Líder de Damas','Líder de Caballeros','Líder de Grupo de Crecimiento','Otro cargo líder'];
+const ROLES={super:'Superadministrador',lider:'Líder',normal:'Usuario de Reportes'};
+let yo=null,fallos=0,bloqueo=0,reclamar=null,forzar=null,verSuper=false,cif=null,nuevaAuth=null,invPend=null,invTexto='';
+/* ===== PROPIETARIO DEL SISTEMA (único Superadministrador) =====
+   Para fijar tu correo, escríbelo entre las comillas de  correo:''  (por ejemplo correo:'tucorreo@gmail.com').
+   Si queda vacío, el correo que escribas al activar tu cuenta queda fijo en ese teléfono.
+   Sin la CLAVE DE PROPIETARIO nadie puede crear el Superadministrador: con ella se abre la llave
+   con la que se firman las invitaciones, y cada teléfono solo acepta invitaciones firmadas con esa llave. */
+const PROPIETARIO={nombre:'Bismarck de la Cruz',correo:'steymarck@gmail.com',
+ pub:{"kty": "EC", "crv": "P-256", "x": "b47hKneN70SsvJgqQGuMhP8pgQTBTWr_MjbMd861NPY", "y": "Dn_SLp7AnpdVIvkYFpNiDuFgruuLE1O-yuXAhpyEpig"},
+ cif:{"iter": 200000, "salt": "TvIHdiys0jo75lxfQbq0yw==", "iv": "7auvWL+lWQXENNN1", "datos": "KKczketaT6oe5vUdF5EtXaHWjIFiivYCw/LV5Nt7R0olq8bKnt4qh6WxWFhp+kACM8IjHmfL6rQ6zzHaFEKXO5uMe+iwDyzsoSL9Vcyg8THsdC6U6nzJXE6IdWAd85jhRA3Z/L9V2dIisUR71+q7LAwLwCSHTbbXFGKSnFRO+0e5jatMsXREX2wqyHF7X5B0vfAXM7IesoPQTjGzbivQ1amp1B7R6esYbLAtX0jcGAhJlaCYvcOYQBPM1XTGBB1OYgStv3kS8E4JLpfnPLvkoxOhLVA7yfKsvPs43wpZ"}};
+const enc=new TextEncoder();
+async function clave(pw,salt){
+  const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},k,256))));
+}
+const nuevaSal=()=>crypto.randomUUID?crypto.randomUUID():String(Math.random());
+const normNom=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const mismaPub=p=>!!p&&p.x===PROPIETARIO.pub.x&&p.y===PROPIETARIO.pub.y;
+const ECD={name:'ECDSA',namedCurve:'P-256'},FIR={name:'ECDSA',hash:'SHA-256'};
+const pubDueno=()=>crypto.subtle.importKey('jwk',PROPIETARIO.pub,ECD,false,['verify']);
+/* abre la llave privada del propietario con su clave; si la clave es incorrecta, falla */
+async function llaveDueno(codigo){
+  const c=PROPIETARIO.cif,k=await llaveCopia(String(codigo).toUpperCase().replace(/[^A-Z0-9]/g,''),ub64(c.salt),c.iter);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(c.iv)},k,ub64(c.datos))));
+}
+/* comprueba que la llave guardada en este teléfono es de verdad la del propietario */
+async function firmaValida(){
+  const f=DB.config&&DB.config.firma;
+  if(!f||!f.priv||!mismaPub(f.pub))return false;
+  try{
+    const k=await crypto.subtle.importKey('jwk',f.priv,ECD,false,['sign']),m=enc.encode('prueba-propietario');
+    return await crypto.subtle.verify(FIR,await pubDueno(),await crypto.subtle.sign(FIR,k,m),m);
+  }catch(e){return false}
+}
+/* un Superadministrador sin la llave verdadera pierde el control (sus registros no se borran) */
+async function validarSuper(){
+  if(!crypto?.subtle||!DB.usuarios.some(u=>u.rol==='super'))return;
+  if(await firmaValida())return;
+  for(const u of DB.usuarios)if(u.rol==='super'){u.rol='normal';u.admin=false;u.acc=AREAS.slice(0,5).map(a=>a[0]);u.exSuper=true}
+  if(DB.config)delete DB.config.firma;
+  guardar();
+}
+
+/* --- migración: a los usuarios que ya existían se les agrega su tipo; no se borra nada --- */
+function migrar(){
+  DB.usuarios??=[];
+  const hay=DB.usuarios.some(u=>u.rol==='super');
+  for(const u of DB.usuarios){
+    if(u.rol)continue;
+    if(u.admin){if(hay)u.rol='lider'}            // sin super todavía: se le pregunta al entrar
+    else u.rol=(u.acc||[]).some(k=>k==='finanzas'||k==='actividades')?'lider':'normal';
+  }
+  guardar();
+}
+migrar();
+if(/^#inv=/.test(location.hash)){try{invTexto=decodeURIComponent(location.hash.slice(5))}catch(e){}}
+validarSuper().then(()=>{if(typeof pintar==='function')pintar()});
+
+/* --- permisos --- */
+function puede(m,s){
+  const r=yo.rol;
+  if(m==='reportes')return true;
+  if(m==='finanzas'||m==='actividades')return r==='super'||(r==='lider'&&(!yo.acc||yo.acc.includes(m)));
+  if(s==='cuenta'||s==='respaldo')return true;
+  if(s==='usuarios')return r==='super';
+  return r!=='normal';
+}
+const menusV=()=>MENUS.map(m=>({...m,subs:m.subs.filter(s=>puede(m.id,s[0]))})).filter(m=>m.subs.length);
+
+/* --- cifrado de copias (contraseña obligatoria) --- */
+const b64=u8=>{let s='';const a=new Uint8Array(u8);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function llaveCopia(pw,salt,iter){
+  const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function cifrar(obj,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=200000;
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await llaveCopia(pw,salt,iter),enc.encode(JSON.stringify(obj)));
+  return {app:'iglesia-app-cifrado',v:2,kdf:'PBKDF2-SHA256',iter,salt:b64(salt),iv:b64(iv),datos:b64(ct)};
+}
+async function descifrar(env,pw){
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(env.iv)},await llaveCopia(pw,ub64(env.salt),env.iter||200000),ub64(env.datos));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const copia=o=>JSON.parse(JSON.stringify(o));
+function armarCopia(){
+  const todo=yo.rol!=='normal';
+  let db;
+  if(todo)db=copia(DB);
+  else{
+    db={app:'iglesia-app',v:DB.v||1,creado:DB.creado,respaldo:'',anios:copia(DB.anios),datos:{},usuarios:DB.usuarios.filter(u=>u.rol==='normal').map(copia),config:{}};
+    for(const k of Object.keys(DB.datos))if(k.startsWith('reportes.'))db.datos[k]=copia(DB.datos[k]);
+  }
+  return {app:'iglesia-app',v:2,fecha:hoy(),alcance:todo?'todo':'reportes',por:yo.nombre,db};
+}
+function leerClaveCopia(){
+  const p=$('bk_p')?.value||'',p2=$('bk_p2')?.value||'';
+  if(p.length<6){msg='La contraseña de la copia debe tener al menos 6 caracteres.';return null}
+  if(p!==p2){msg='Las contraseñas de la copia no coinciden.';return null}
+  return p;
+}
+async function hacerCopia(pw){
+  const c=armarCopia(),env=await cifrar(c,pw);
+  env.fecha=c.fecha;env.alcance=c.alcance;
+  const nombre=nomArchivo('Respaldo Iglesia '+yo.nombre+' '+c.fecha)+'.json';
+  return {nombre,blob:new Blob([JSON.stringify(env)],{type:'application/json'})};
+}
+async function respaldar(pw){
+  const {nombre,blob}=await hacerCopia(pw);
+  try{await archivo(nombre,blob);DB.respaldo=hoy();guardar();return true}catch(e){return false}
+}
+const qInicio=()=>{const n=new Date(),m=Math.floor(n.getMonth()/3)*3;return n.getFullYear()+'-'+String(m+1).padStart(2,'0')+'-01'};
+const toca=()=>!DB.respaldo||DB.respaldo<qInicio();
+
+/* --- pantallas de restaurar (sirven dentro y fuera de la sesión) --- */
+function tarjetasRest(){
+  if(confirmar==='descifrar')return `<section class="card"><h2>Abrir la copia</h2><p>Copia del ${esc(cif?.fecha||'')}. Escribe la contraseña con la que se creó.</p>
+   <label>Contraseña de la copia<input id="rs_p" type="password"></label><button class="main" data-a="descifrar">Abrir copia</button><button class="main sec" data-a="no">Cancelar</button></section>`;
+  if(confirmar==='restaurar'&&pendiente){
+    const P=pendiente,t=P.alcance==='todo'?'Reemplazará todos los datos de este teléfono por los de la copia.':'Se restaurarán los reportes de la copia. Finanzas, Actividades y los demás datos de este teléfono no cambian.';
+    return `<section class="card"><h2>Restaurar copia</h2>${conf(esc('Copia del '+(P.fecha||'')+(P.por?' de '+P.por:'')+' · años '+Object.keys(P.db.anios||{}).join(', ')+'. '+t+' Antes se guarda una copia de lo actual dentro del teléfono.'),'restaurar-si')}</section>`;
+  }
+  return '';
+}
+const cajaRestaurar=(id)=>`<label class="main" style="display:block;text-align:center;padding:10px 12px;border-radius:8px;font-weight:600">Restaurar copia<input id="${id}" type="file" accept=".json,application/json" hidden></label>`;
+
+/* --- pantalla de entrada --- */
+function vAcceso(){
+  const m=msg?`<p class="ok" role="status">${esc(msg)}</p>`:'';
+  if(reclamar){
+    return caja('Administrador de la iglesia',`<p>Esta cuenta ya existía en este teléfono. ¿Eres tú el <b>Superadministrador</b>, el responsable principal del sistema? Solo puede haber uno.</p>
+     <button class="main" data-a="rolsuper">Sí, soy el Superadministrador</button><button class="main sec" data-a="rollider">No, soy un líder</button>`)+m;
+  }
+  if(forzar){
+    const u=DB.usuarios.find(x=>x.id===forzar);
+    return caja('Crea tu contraseña',`<p>Hola, <b>${esc(u?.nombre||'')}</b>. Entraste con una contraseña temporal. Crea ahora tu contraseña propia (mínimo 6 caracteres). Solo tú la sabrás.</p>
+     <label>Contraseña nueva<input id="f_n" type="password" autocomplete="new-password"></label><label>Repetir contraseña<input id="f_n2" type="password" autocomplete="new-password"></label>
+     <button class="main" data-a="fijarclave">Guardar y entrar</button><button class="main sec" data-a="salir">Cancelar</button>`)+m;
+  }
+  const lid=DB.usuarios.filter(u=>u.rol==='lider'||u.rol==='super'||(!u.rol&&u.admin));
+  const haySuper=DB.usuarios.some(u=>u.rol==='super');
+  return caja('Entrar a Reportes',`<p class="sub">Escribe tu nombre y entra. No necesitas contraseña.</p>
+   <label>Tu nombre<input id="n_n" autocomplete="name"></label><button class="main" data-a="entrarnombre">Entrar a Reportes</button>`)
+  +caja('Entrar con contraseña',lid.length?`<label>Usuario<select id="e_u">${lid.map(u=>`<option value="${esc(u.id)}">${esc(u.nombre)} · ${esc(u.cargo)}</option>`).join('')}</select></label>
+   <label>Contraseña<input id="e_p" type="password" autocomplete="current-password"></label><button class="main" data-a="entrar">Entrar</button>`
+   :`<p class="sub">Todavía no hay líderes en este teléfono. Si eres líder, usa abajo la invitación que te envió el Superadministrador.</p>`)
+  +(invPend?caja('Completa tu registro',`<p>Hola, <b>${esc(invPend.n)}</b> (${esc(invPend.c)}).</p><p class="sub">Acceso que te dio el Superadministrador: ${esc(textoAcc(invPend.p))}.</p>
+     <label>Crea tu contraseña (mínimo 6)<input id="iv_p" type="password" autocomplete="new-password"></label><label>Repetir contraseña<input id="iv_p2" type="password" autocomplete="new-password"></label>
+     <button class="main" data-a="invok">Completar registro</button><button class="main sec" data-a="invno">Cancelar</button>`)
+   :caja('Tengo una invitación',`<p class="sub">Solo para líderes: pega aquí el código (o el mensaje completo) que te envió el Superadministrador por WhatsApp.</p>
+     <label>Código de invitación<textarea id="iv_c" rows="3">${esc(invTexto)}</textarea></label><button class="main" data-a="invver">Usar invitación</button>`))
+  +`<section class="card"><h2>Cambié de teléfono</h2><p class="sub">Recupera tus datos con tu copia de seguridad y su contraseña.</p>${cajaRestaurar('subir2')}</section>`
+  +(!haySuper?(verSuper?caja('Propietario del sistema',`<p class="sub">Solo para ${esc(PROPIETARIO.nombre)}. Se necesita la clave de propietario: sin ella no se puede activar.</p>
+    <label>Nombre completo<input id="u_n" autocomplete="name"></label><label>Correo electrónico<input id="u_m" type="email" autocomplete="email"></label>
+    <label>Clave de propietario<input id="u_k" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <label>Contraseña para entrar (mínimo 6)<input id="u_p" type="password" autocomplete="new-password"></label>
+    <label>Repetir contraseña<input id="u_p2" type="password" autocomplete="new-password"></label><button class="main" data-a="registrar">Activar cuenta de propietario</button><button class="main sec" data-a="nosuper">Cancelar</button>`)
+    :`<p><button class="sec" data-a="versuper">Soy el propietario del sistema</button></p>`):'')
+  +tarjetasRest()+m;
+}
+const nomRol=u=>ROLES[u.rol]||'Pendiente';
+Object.assign(VISTAS,{
+ 'ajustes.cuenta':()=>caja('Mi cuenta',`<p><b>${esc(yo.nombre)}</b><br>${esc(yo.cargo)}</p>
+  <p class="sub">${esc(nomRol(yo))} · Acceso: ${esc(textoAcc(yo.rol==='super'?['finanzas','actividades']:yo.rol==='lider'?(yo.acc||['finanzas','actividades']):[]))}${yo.rol==='super'&&DB.config?.dueno?.correo?' · '+esc(DB.config.dueno.correo):''}</p>
+  ${yo.hash&&yo.rol!=='normal'?`<label>Contraseña actual<input id="c_a" type="password"></label><label>Contraseña nueva (mínimo 6)<input id="c_n" type="password"></label>
+  <button class="main" data-a="cambiarclave">Cambiar contraseña</button>`:''}<button class="main sec" data-a="salir">Cerrar sesión</button>
+  <p class="sub">Cerrar sesión no borra nada: tus registros siguen en este teléfono.</p>`),
+ 'ajustes.respaldo':()=>{
+  const d=dias(),norm=yo.rol==='normal';
+  return caja('Copia de seguridad',
+   `<p class="sub">${DB.respaldo?'Última copia: '+esc(DB.respaldo)+(d?' (hace '+d+' días)':' (hoy)'):'Todavía no has hecho ninguna copia.'}</p>
+    <p>${norm?'Incluye tus reportes (Jóvenes, Damas, Caballeros, Grupo de Crecimiento y Otro) de todos los años.':'Incluye todos los años y todos los módulos (Reportes, Finanzas y Actividades) y los usuarios de este teléfono.'} El archivo queda <b>protegido con una contraseña</b> que eliges tú. No es un PDF: sirve para restaurar tus datos.</p>
+    <p class="al">Guarda bien la contraseña de la copia. Si se olvida, nadie puede abrir el archivo.</p>
+    <label>Contraseña de la copia (mínimo 6)<input id="bk_p" type="password" autocomplete="new-password"></label>
+    <label>Repetir contraseña<input id="bk_p2" type="password" autocomplete="new-password"></label>
+    <button class="main" data-a="bajar">Descargar copia</button>
+    <button class="main" data-a="compartir">Guardar en Drive / OneDrive (compartir)</button>
+    <p class="sub">El botón de compartir abre el menú del teléfono para elegir Google Drive, OneDrive, WhatsApp o correo. Si tu teléfono no lo permite, descarga la copia y súbela tú a tu Drive u OneDrive.</p>
+    <h2 style="margin-top:14px">Restaurar</h2>${cajaRestaurar('subir')}`)+tarjetasRest();
+ },
+ 'ajustes.usuarios':()=>{
+  const A=(DB.config&&DB.config.autorizados)||[];
+  return (nuevaAuth?caja('Invitación creada',`<p>Para: <b>${esc(nuevaAuth.nombre)}</b> · vence el ${esc(fCortaMs(nuevaAuth.x))}</p>
+    <p class="sub">Envía al líder los dos mensajes de abajo. Él copia el código, lo pega en la app y crea su propia contraseña. Sirve una sola vez.</p>
+    <textarea id="iv_txt" rows="9" readonly>${esc(nuevaAuth.texto)}</textarea>
+    <p style="margin:10px 0 4px"><b>Envíalo en dos mensajes</b> (así el líder copia solo el código):</p>
+    <a class="main" style="${BTNWA}" href="https://wa.me/?text=${encodeURIComponent(nuevaAuth.texto)}" target="_blank" rel="noopener">1. Enviar instrucciones por WhatsApp</a>
+    <a class="main" style="${BTNWA}" href="https://wa.me/?text=${encodeURIComponent(nuevaAuth.codigo)}" target="_blank" rel="noopener">2. Enviar solo el código por WhatsApp</a>
+    <p class="sub">Si WhatsApp no se abre, copia aquí y pega en el chat del líder:</p>
+    <button class="main" data-a="invcopiar">Copiar instrucciones</button><button class="main" data-a="invcodigo">Copiar solo el código</button>
+    <button class="main sec" data-a="authlisto">Listo</button>`):'')
+  +caja('Invitar a un líder',`<p class="sub">Se crea un código de invitación firmado con tu llave de propietario. Ningún archivo que descargar.</p>
+    <label>Nombre completo del líder<input id="l_n"></label>
+    <label>Cargo<select id="l_c">${CARGOS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+    <p style="margin:8px 0 4px"><b>Acceso</b> (Reportes siempre incluidos)</p>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="l_fin" style="width:auto"> Finanzas</label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="l_act" style="width:auto" checked> Actividades</label>
+    <label>La invitación vence en<select id="l_v"><option value="1">1 día</option><option value="3" selected>3 días</option><option value="7">7 días</option></select></label>
+    <button class="main" data-a="autorizar">Crear invitación</button>`)
+  +caja('Líderes que he invitado',A.length?`<table>${A.map((a,i)=>`<tr><td><b>${esc(a.nombre)}</b><br><small>${esc(a.cargo)} · ${esc(textoAcc(a.p||['finanzas','actividades']))} · ${esc(a.fecha)}${a.x?' · vence '+esc(fCortaMs(a.x)):''}</small></td><td><button data-a="reautorizar|${i}">Nueva invitación</button> <button class="sec" data-a="quitarlista|${i}">Quitar</button></td></tr>`).join('')}</table>
+    <p class="sub">"Nueva invitación" crea otro código con el mismo acceso (por ejemplo si venció o cambió de teléfono). "Quitar" solo lo borra de esta lista: no le quita el acceso en su teléfono.</p>`:'<p class="sub">Todavía no has invitado líderes.</p>')
+  +caja('Usuarios de este teléfono',`<table>${DB.usuarios.map(u=>`<tr><td><b>${esc(u.nombre)}</b><br><small>${esc(u.cargo)} · ${esc(nomRol(u))}</small></td><td>${u.id===yo.id||u.rol==='super'?(u.id===yo.id?'(tú)':''):`${u.hash&&u.rol==='lider'?`<button data-a="urest|${esc(u.id)}">Clave</button> `:''}<button class="sec" data-a="udel|${esc(u.id)}">Quitar</button>`}</td></tr>`).join('')}</table>`
+  +(confirmar.startsWith('urest|')?`<div class="al"><label>Nueva contraseña (mínimo 6)<input id="u_np" type="password"></label><button class="main" data-a="urest-si|${esc(confirmar.slice(6))}">Guardar contraseña</button><button class="main" data-a="no">Cancelar</button></div>`:'')
+  +(confirmar.startsWith('udel|')?conf('Se quitará este usuario de este teléfono. Sus registros no se borran.','udel-si|'+esc(confirmar.slice(5))):''));
+ }
+});
+const genTemp=()=>{const L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));return [...r].map(x=>L[x%L.length]).join('')};
+async function parClaves(){
+  const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  return {pub:await crypto.subtle.exportKey('jwk',kp.publicKey),priv:await crypto.subtle.exportKey('jwk',kp.privateKey)};
+}
+async function firmarAuth(datos){
+  const k=await crypto.subtle.importKey('jwk',DB.config.firma.priv,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const f=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,enc.encode(JSON.stringify(datos)));
+  return {app:'iglesia-autorizacion',v:1,datos,pub:DB.config.firma.pub,firma:b64(f)};
+}
+const ACCX={finanzas:'Finanzas',actividades:'Actividades'};
+const BTNWA='display:block;text-align:center;padding:10px 12px;border-radius:8px;font-weight:600;margin-top:6px;text-decoration:none;border:1px solid #1f8f4e;background:#1f8f4e;color:#fff';
+const textoAcc=p=>['Reportes',...(p||[]).filter(k=>ACCX[k]).map(k=>ACCX[k])].join(', ');
+const fCortaMs=ms=>{const d=new Date(ms);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const b64u=u8=>b64(u8).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64u=t=>ub64(t.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((t.length+3)%4));
+async function emitirAuth(nombre,cargo,p,diasV){
+  if(!(await firmaValida()))throw new Error('llave');
+  const idr=crypto.getRandomValues(new Uint8Array(9)),x=Date.now()+diasV*864e5;
+  const datos={i:b64u(idr),n:nombre,c:cargo,p,x,f:hoy()};
+  const cuerpo=b64u(enc.encode(JSON.stringify(datos)));
+  const k=await crypto.subtle.importKey('jwk',DB.config.firma.priv,ECD,false,['sign']);
+  const codigo='IGL1.'+cuerpo+'.'+b64u(await crypto.subtle.sign(FIR,k,enc.encode(cuerpo)));
+  DB.config.autorizados??=[];
+  const i=DB.config.autorizados.findIndex(a=>normNom(a.nombre)===normNom(nombre));
+  const reg={nombre,cargo,p,x,fecha:hoy()};
+  if(i>=0)DB.config.autorizados[i]=reg;else DB.config.autorizados.push(reg);
+  guardar();
+  const web=/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)?'\nO abre este enlace: '+location.origin+location.pathname+'#inv='+codigo:'';
+  const texto=`Invitación al sistema de la Iglesia de Dios de la Profecía en Pajarito\nPara: ${nombre} (${cargo})\nAcceso: ${textoAcc(p)}\nVence: ${fCortaMs(x)}\n\n1. Abre la app de la iglesia.\n2. Toca "Tengo una invitación".\n3. En el siguiente mensaje te llega el CÓDIGO: mantén el dedo sobre él, toca Copiar y pégalo en la app.${web}\n\nSirve una sola vez. Después creas tu propia contraseña.`;
+  nuevaAuth={nombre,x,codigo,texto};
+}
+/* lee y comprueba una invitación: firma del propietario, vencimiento y que no se haya usado aquí */
+async function leerInvitacion(t){
+  const m=String(t||'').match(/IGL1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)/);
+  if(!m)throw new Error('formato');
+  let ok=false;try{ok=await crypto.subtle.verify(FIR,await pubDueno(),ub64u(m[2]),enc.encode(m[1]))}catch(e){}
+  if(!ok)throw new Error('firma');
+  const d=JSON.parse(new TextDecoder().decode(ub64u(m[1])));
+  if(typeof d.n!=='string'||!d.n.trim()||!d.i)throw new Error('formato');
+  if(Date.now()>d.x)throw new Error('vencida');
+  if(((DB.config||{}).invUsadas||[]).includes(d.i))throw new Error('usada');
+  const u=DB.usuarios.find(x=>normNom(x.nombre)===normNom(d.n));
+  if(u&&u.rol==='super')throw new Error('super');
+  return {...d,p:(Array.isArray(d.p)?d.p:[]).filter(k=>ACCX[k])};
+}
+async function importarAuth(p){
+  if(p.app!=='iglesia-autorizacion'||!p.datos||!p.pub||!p.firma)throw new Error('formato');
+  const k=await crypto.subtle.importKey('jwk',p.pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,ub64(p.firma),enc.encode(JSON.stringify(p.datos)))))throw new Error('firma');
+  const d=p.datos;
+  if(typeof d.n!=='string'||!d.n.trim()||typeof d.s!=='string'||typeof d.h!=='string')throw new Error('datos');
+  DB.config??={};
+  const propia=DB.config.firma&&DB.config.firma.pub,fija=DB.config.superPub||(propia&&{x:propia.x,y:propia.y});
+  if(fija&&(fija.x!==p.pub.x||fija.y!==p.pub.y))throw new Error('otro');
+  if(!fija)DB.config.superPub={x:p.pub.x,y:p.pub.y};
+  let u=DB.usuarios.find(x=>x.nombre.toLowerCase()===d.n.trim().toLowerCase());
+  if(u&&u.rol==='super')throw new Error('super');
+  if(!u){u={id:'u'+Date.now(),nombre:d.n.trim().slice(0,80)};DB.usuarios.push(u)}
+  Object.assign(u,{cargo:String(d.c||'Líder').slice(0,60),rol:'lider',admin:false,acc:AREAS.map(a=>a[0]),salt:d.s,hash:d.h,cambiar:true});
+  guardar();return u;
+}
+Object.assign(ACC,{
+ versuper(){verSuper=true},
+ nosuper(){verSuper=false},
+ async registrar(){
+  if(!crypto?.subtle){msg='Este navegador no permite crear contraseñas seguras.';return}
+  if(Date.now()<bloqueo){msg='Demasiados intentos. Espera unos segundos.';return}
+  const n=$('u_n').value.trim().replace(/\s+/g,' '),mail=$('u_m').value.trim().toLowerCase(),p=$('u_p').value;
+  DB.config??={};
+  const fijo=(PROPIETARIO.correo||DB.config.dueno?.correo||'').toLowerCase();
+  if(normNom(n)!==normNom(PROPIETARIO.nombre)){msg='Este acceso es solo para el propietario del sistema.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg='Escribe tu correo electrónico.';return}
+  if(fijo&&mail!==fijo){msg='Ese correo no es el autorizado para el propietario.';return}
+  if(p.length<6){msg='La contraseña debe tener al menos 6 caracteres.';return}
+  if(p!==$('u_p2').value){msg='Las contraseñas no coinciden.';return}
+  if(DB.usuarios.some(u=>u.rol==='super')){msg='Ya hay un Superadministrador en este teléfono.';return}
+  let priv;
+  try{priv=await llaveDueno($('u_k').value)}catch(e){if(++fallos>=5){bloqueo=Date.now()+60000;fallos=0}msg='La clave de propietario no es correcta.';return}
+  fallos=0;
+  DB.config.firma={pub:PROPIETARIO.pub,priv};DB.config.superPub={x:PROPIETARIO.pub.x,y:PROPIETARIO.pub.y};
+  if(!(await firmaValida())){delete DB.config.firma;msg='No se pudo comprobar la llave del propietario.';return}
+  DB.config.dueno={nombre:PROPIETARIO.nombre,correo:mail};
+  const salt=nuevaSal(),h=await clave(p,salt);
+  let u=DB.usuarios.find(x=>normNom(x.nombre)===normNom(n));
+  if(!u){u={id:'u'+Date.now(),nombre:n};DB.usuarios.push(u)}
+  Object.assign(u,{cargo:'Superadministrador',rol:'super',admin:true,acc:AREAS.map(a=>a[0]),salt,hash:h});delete u.cambiar;delete u.exSuper;
+  guardar();yo=u;verSuper=false;msg='Cuenta de propietario activada.';menu='reportes';
+ },
+ async invver(){
+  if(!crypto?.subtle){msg='Este teléfono no permite comprobar invitaciones.';return}
+  invTexto=$('iv_c').value;
+  try{invPend=await leerInvitacion(invTexto);msg=''}
+  catch(x){const t={firma:'Ese código no fue creado por el Superadministrador o está incompleto. Pide uno nuevo.',vencida:'Esta invitación ya venció. Pide al Superadministrador una nueva.',usada:'Esta invitación ya se usó en este teléfono.',super:'Ese nombre pertenece al Superadministrador.'};msg=t[x.message]||'No se encontró un código de invitación válido. Copia el mensaje completo y vuelve a pegarlo.'}
+ },
+ invno(){invPend=null},
+ async invok(){
+  const d=invPend;if(!d)return;
+  const p=$('iv_p').value;
+  if(p.length<6){msg='La contraseña debe tener al menos 6 caracteres.';return}
+  if(p!==$('iv_p2').value){msg='Las contraseñas no coinciden.';return}
+  try{await leerInvitacion(invTexto)}catch(x){msg='La invitación ya no es válida.';invPend=null;return}
+  DB.config??={};DB.config.invUsadas??=[];DB.config.invUsadas.push(d.i);
+  DB.config.superPub={x:PROPIETARIO.pub.x,y:PROPIETARIO.pub.y};
+  let u=DB.usuarios.find(x=>normNom(x.nombre)===normNom(d.n));
+  if(!u){u={id:'u'+Date.now(),nombre:d.n.trim().slice(0,80)};DB.usuarios.push(u)}
+  const salt=nuevaSal();
+  Object.assign(u,{cargo:String(d.c||'Líder').slice(0,60),rol:'lider',admin:false,acc:[...AREAS.slice(0,5).map(a=>a[0]),...d.p],salt,hash:await clave(p,salt)});delete u.cambiar;
+  guardar();yo=u;invPend=null;invTexto='';msg='Registro completado. Bienvenido(a), '+u.nombre+'.';menu='reportes';
+  if(/^#inv=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ },
+ async entrarnombre(){
+  const n=$('n_n').value.trim().replace(/\s+/g,' ');
+  if(n.length<2){msg='Escribe tu nombre.';return}
+  const u=DB.usuarios.find(x=>x.nombre.toLowerCase()===n.toLowerCase());
+  if(u&&u.rol!=='normal'){msg='Ese nombre pertenece a un líder. Entra en la sección "Soy líder" con tu contraseña.';return}
+  if(u)yo=u;
+  else{const nu={id:'u'+Date.now(),nombre:n.slice(0,80),cargo:'Usuario de Reportes',rol:'normal',admin:false,acc:AREAS.slice(0,5).map(a=>a[0])};DB.usuarios.push(nu);guardar();yo=nu}
+  msg='';menu='reportes';sub='jovenes';
+ },
+ async entrar(){
+  if(Date.now()<bloqueo){msg='Demasiados intentos. Espera unos segundos.';return}
+  const u=DB.usuarios.find(x=>x.id===$('e_u')?.value);
+  if(u&&u.hash&&await clave($('e_p').value,u.salt)===u.hash){
+    fallos=0;msg='';menu='reportes';
+    if(!u.rol)reclamar=u.id;
+    else if(u.cambiar)forzar=u.id;
+    else yo=u;
+  }else{if(++fallos>=5){bloqueo=Date.now()+30000;fallos=0}msg='Contraseña incorrecta.'}
+ },
+ rolsuper(){reclamar=null;verSuper=true;msg='Para ser Superadministrador activa la cuenta de propietario con tu clave de propietario.'},
+ rollider(){const u=DB.usuarios.find(x=>x.id===reclamar);if(u){u.rol='lider';u.admin=false;u.acc=AREAS.map(a=>a[0]);guardar();yo=u}reclamar=null},
+ async fijarclave(){
+  const u=DB.usuarios.find(x=>x.id===forzar),n=$('f_n').value;
+  if(!u){forzar=null;return}
+  if(n.length<6){msg='La contraseña debe tener al menos 6 caracteres.';return}
+  if(n!==$('f_n2').value){msg='Las contraseñas no coinciden.';return}
+  if(await clave(n,u.salt)===u.hash){msg='Debe ser distinta de la contraseña temporal.';return}
+  u.salt=nuevaSal();u.hash=await clave(n,u.salt);delete u.cambiar;guardar();yo=u;forzar=null;msg='Contraseña creada. Bienvenido(a).';
+ },
+ salir(){yo=null;msg='';confirmar='';reclamar=null;forzar=null;nuevaAuth=null;cif=null;pendiente=null},
+ async cambiarclave(){
+  const n=$('c_n').value;
+  if(await clave($('c_a').value,yo.salt)!==yo.hash){msg='La contraseña actual no es correcta.';return}
+  if(n.length<6){msg='La nueva contraseña debe tener al menos 6 caracteres.';return}
+  yo.salt=nuevaSal();yo.hash=await clave(n,yo.salt);guardar();msg='Contraseña cambiada.';
+ },
+ async autorizar(){
+  if(yo.rol!=='super')return;
+  const n=$('l_n').value.trim().replace(/\s+/g,' ');
+  if(n.length<2){msg='Escribe el nombre del líder.';return}
+  if(normNom(n)===normNom(yo.nombre)){msg='Ese es tu propio nombre.';return}
+  const p=[...($('l_fin').checked?['finanzas']:[]),...($('l_act').checked?['actividades']:[])];
+  try{await emitirAuth(n,$('l_c').value,p,+$('l_v').value||3);msg='Invitación creada.'}catch(e){msg='No se pudo crear la invitación: la llave de propietario no está en este teléfono.'}
+ },
+ async reautorizar(i){
+  const a=DB.config.autorizados[+i];if(yo.rol!=='super'||!a)return;
+  try{await emitirAuth(a.nombre,a.cargo,a.p||['finanzas','actividades'],3);msg='Nueva invitación creada (vence en 3 días).'}catch(e){msg='No se pudo crear la invitación.'}
+ },
+ async invcodigo(){
+  if(!nuevaAuth)return;
+  await copiar(nuevaAuth.codigo,'Código copiado. Pégalo en el chat de WhatsApp del líder, en un mensaje aparte.','Mantén el dedo sobre el código y cópialo.');
+ },
+ async invcopiar(){
+  if(!nuevaAuth)return;
+  const t=$('iv_txt');
+  await copiar(nuevaAuth.texto,'Instrucciones copiadas. Pégalas en el chat de WhatsApp del líder.','');
+  if(!msg&&t){try{t.focus();t.select();msg=document.execCommand('copy')?'Instrucciones copiadas. Pégalas en el chat de WhatsApp del líder.':''}catch(e){}}
+  if(!msg)msg='Mantén el dedo sobre el texto de la invitación, elige "Seleccionar todo" y luego "Copiar".';
+ },
+ quitarlista(i){if(yo.rol!=='super')return;DB.config.autorizados.splice(+i,1);guardar();msg='Quitado de la lista.'},
+ authlisto(){nuevaAuth=null},
+ async authdl(){if(!nuevaAuth)return;try{await archivo(nuevaAuth.archivo,nuevaAuth.blob);msg='Archivo descargado. Envíalo al líder por WhatsApp.'}catch(e){msg='No se pudo descargar el archivo aquí.'}},
+ async authshare(){
+  if(!nuevaAuth)return;
+  const f=new File([nuevaAuth.blob],nuevaAuth.archivo,{type:'application/json'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Autorización de líder'});msg='Archivo enviado desde el menú del teléfono.'}
+    else msg='Este teléfono no permite compartir desde aquí. Usa "Descargar archivo" y envíalo por WhatsApp.';
+  }catch(e){msg=e&&e.name==='AbortError'?'No se envió el archivo.':'No se pudo compartir. Usa "Descargar archivo".'}
+ },
+ urest(id){confirmar='urest|'+id},
+ async 'urest-si'(id){
+  const n=$('u_np').value,u=DB.usuarios.find(x=>x.id===id);
+  if(yo.rol!=='super'||!u||u.rol==='super'||n.length<6){msg='La contraseña debe tener al menos 6 caracteres.';return}
+  u.salt=nuevaSal();u.hash=await clave(n,u.salt);guardar();confirmar='';msg='Contraseña de '+u.nombre+' actualizada.';
+ },
+ udel(id){confirmar='udel|'+id},
+ 'udel-si'(id){
+  confirmar='';
+  const u=DB.usuarios.find(x=>x.id===id);
+  if(yo.rol!=='super'||!u||u.rol==='super'){msg='No se puede quitar al Superadministrador.';return}
+  DB.usuarios=DB.usuarios.filter(x=>x.id!==id);guardar();msg='Usuario quitado.';
+ },
+ /* --- copias de seguridad --- */
+ async bajar(){
+  const pw=leerClaveCopia();if(!pw)return;
+  msg=(await respaldar(pw))?'Copia descargada y protegida con tu contraseña. Guárdala en un lugar seguro.':'No se pudo descargar la copia aquí.';
+ },
+ async compartir(){
+  const pw=leerClaveCopia();if(!pw)return;
+  try{
+    const {nombre,blob}=await hacerCopia(pw),f=new File([blob],nombre,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Copia de seguridad'});DB.respaldo=hoy();guardar();msg='Copia compartida. Elige Drive u OneDrive en el menú del teléfono.'}
+    else msg='Este teléfono no permite compartir archivos desde aquí. Usa "Descargar copia" y súbela tú a tu Drive u OneDrive.';
+  }catch(e){msg=e&&e.name==='AbortError'?'No se guardó la copia.':'No se pudo compartir. Usa "Descargar copia".'}
+ },
+ async descifrar(){
+  const pw=$('rs_p')?.value||'';
+  try{
+    const P=await descifrar(cif,pw);
+    if(P.app!=='iglesia-app'||!P.db||!P.db.anios||!P.db.datos)throw new Error('formato');
+    if(yo&&yo.rol==='normal'&&P.alcance!=='reportes'){msg='Esa copia incluye Finanzas y Actividades. Solo un líder puede restaurarla.';confirmar='';cif=null;return}
+    pendiente=P;cif=null;confirmar='restaurar';msg='';
+  }catch(e){msg='La contraseña de la copia es incorrecta o el archivo está dañado. No se cambió nada.'}
+ },
+ irrespaldo(){menu='ajustes';sub='respaldo'},
+ 'restaurar-si'(){
+  confirmar='';const P=pendiente;pendiente=null;
+  if(!P)return;
+  try{localStorage.setItem(KEY+'_anterior',JSON.stringify(DB))}catch(e){}
+  if(P.alcance==='todo'){
+    const us=DB.usuarios;DB=P.db;DB.usuarios??=us||[];
+  }else{
+    for(const k of Object.keys(P.db.datos))if(k.startsWith('reportes.'))(DB.datos[k]=P.db.datos[k]);
+    for(const a of Object.keys(P.db.anios))if(!DB.anios[a])DB.anios[a]=P.db.anios[a];
+    for(const u of (P.db.usuarios||[]))if(u.rol==='normal'&&!DB.usuarios.some(x=>x.nombre.toLowerCase()===u.nombre.toLowerCase()))DB.usuarios.push(u);
+  }
+  migrar();abrirAnio(yr);guardar();
+  anio=DB.anios[yr]?String(yr):anios().pop();msg='Copia restaurada.';
+  validarSuper().then(()=>pintar());
+ },
+ no(){confirmar='';pendiente=null;cif=null}
+});
+$('anio').onchange=e=>{anio=e.target.value;confirmar='';msg='';pintar()};
+document.addEventListener('change',async e=>{
+  const id=e.target.id;
+  if(id!=='subir'&&id!=='subir2'&&id!=='auth_file')return;
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const p=JSON.parse(await f.text());
+    if(id==='auth_file'){
+      try{const u=await importarAuth(p);msg='Autorización recibida, '+u.nombre+'. Entra en "Soy líder" con la contraseña temporal que te dio el Superadministrador.'}
+      catch(x){const t={otro:'Esta autorización viene de otro administrador distinto al que ya reconoce este teléfono.',super:'Este teléfono ya tiene a ese usuario como Superadministrador.',firma:'El archivo fue alterado o no es válido.'};msg=t[x.message]||'Ese archivo no es una autorización válida. No se cambió nada.'}
+    }else if(p.app==='iglesia-app-cifrado'&&p.datos&&p.salt&&p.iv){cif=p;confirmar='descifrar';msg=''}
+    else if(p.app==='iglesia-app'&&p.db&&p.db.anios&&p.db.datos){
+      if(yo&&yo.rol!=='normal'){pendiente={app:'iglesia-app',alcance:'todo',fecha:p.fecha,por:'',db:p.db};confirmar='restaurar';msg=''}
+      else msg='Esa copia no tiene contraseña. Solo un líder con sesión iniciada puede restaurar copias antiguas.';
+    }else msg='Ese archivo no es una copia de este sistema. No se cambió nada.';
+  }catch(x){msg='No se pudo leer el archivo. No se cambió nada.'}
+  pintar();
+});
+/* ===== REPORTES DE MINISTERIOS: Damas, Caballeros, Grupo de Crecimiento =====
+   Cada ministerio guarda en su propio cajón (DB.datos["reportes.damas"]["2026"]...), separado de Jóvenes y de Finanzas.
+   Para agregar otro ministerio parecido basta con otra descripción (mk({...})) más abajo. */
+const IGL='Iglesia de Dios de la Profecía en Pajarito';
+const MODS={},ST={};
+const trimActual=()=>Math.floor(new Date().getMonth()/3);
+const st=id=>ST[id]??={t:trimActual(),p:id==='otro'?'nuevo':'personal',f:{},edit:null,sal:'',wt:'',conf:null,pegar:''};
+const cajon=id=>'reportes.'+id;
+const mb=(id,a=anio)=>Datos.leer(cajon(id),a)||{r:{},d:{}};
+const lin=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const pm=c=>T[st(c.id).t]+' '+anio;
+const nomArchivo=t=>String(t).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()||'Reporte';
+const waTexto=(titulo,p,sec)=>`*${IGL}*\n${titulo}\n${p}`+sec.map(([n,h,f])=>'\n\n*'+n+'*\n'+f.map(l=>h.length===3?`${l[0]}: dentro ${l[1]||0}, fuera ${l[2]||0}`:l.join(': ')).join('\n')).join('');
+const mk=o=>MODS[o.id]=o;
+
+/* --- Descripción de cada ministerio ---
+   personal: campos del informe de cada persona. t: num | sino | area (sin t = texto corto)
+     sum = suma esos números en el reporte; cont = cuenta los "Sí"; lid = suma también lo que escribe la líder en ese dato
+     lista = muestra las respuestas en una sección propia; testi = campo de testimonios
+   datos: datos que llena la líder. t: n = número, a = texto largo */
+mk({id:'damas',tag:'DA',yo:'Soy dama',rep:'Reporte trimestral de Damas',datosT:'Datos del ministerio de Damas',nomT:'Informe: damas',
+ personal:[
+  {k:'n',l:'Nombre completo'},
+  {k:'r',l:'Retiros / Ayunos',t:'num',sum:'Retiros / Ayunos'},
+  {k:'re',l:'Reuniones a las que asististe',t:'num',sum:'Reuniones asistidas'},
+  {k:'v',l:'Visitas hechas',t:'num',sum:'Visitas hechas',lid:'visLider'},
+  {k:'ac',l:'Actividades en las que participaste',t:'num',sum:'Participaciones en actividades'},
+  {k:'serv',l:'¿En qué has servido este trimestre?',t:'area',lista:'Participación y servicio',ph:'Cocina, limpieza, visitación, oración…'},
+  {k:'a',l:'¿En qué área te gustaría servir?',lista:'Áreas donde desean servir'},
+  {k:'t',l:'Testimonio (opcional)',t:'area',testi:1}],
+ datos:[['area','Área n.º'],['distrito','Distrito n.º'],['iglesia','Iglesia local'],['lider','Presidenta o líder de Damas'],['tel','Teléfono / WhatsApp'],
+  ['pasado','Cantidad de damas el trimestre pasado','n'],['activas','Damas activas este trimestre','n'],['nuevas','Nuevas integradas','n'],['inact','Damas inactivas o alejadas','n'],
+  ['reun','Reuniones realizadas','n'],['asist','Promedio de asistencia a las reuniones','n'],['visLider','Visitas realizadas por la líder','n'],
+  ['retm','Retiros y ayunos realizados por el ministerio','n'],['meta','Meta para el próximo trimestre'],['obs','Logros y observaciones','a']],
+ act:['Reuniones de damas','Oración y ayuno','Retiros / Encuentros'],
+ rec:[['comp','Actividades de compañerismo'],['social','Proyectos sociales / ayuda'],['evang','Actividades evangelísticas']]});
+
+mk({id:'caballeros',tag:'CB',yo:'Soy caballero',rep:'Reporte trimestral de Caballeros',datosT:'Datos del ministerio de Caballeros',nomT:'Informe: caballeros',
+ personal:[
+  {k:'n',l:'Nombre completo'},
+  {k:'r',l:'Retiros / Ayunos',t:'num',sum:'Retiros / Ayunos'},
+  {k:'re',l:'Reuniones a las que asististe',t:'num',sum:'Reuniones asistidas'},
+  {k:'v',l:'Visitas hechas',t:'num',sum:'Visitas hechas',lid:'visLider'},
+  {k:'ac',l:'Actividades en las que participaste',t:'num',sum:'Participaciones en actividades'},
+  {k:'serv',l:'¿En qué has servido este trimestre?',t:'area',lista:'Participación y servicio',ph:'Ujier, mantenimiento, visitación, evangelismo…'},
+  {k:'a',l:'¿En qué área te gustaría servir?',lista:'Áreas donde desean servir'},
+  {k:'t',l:'Testimonio (opcional)',t:'area',testi:1}],
+ datos:[['area','Área n.º'],['distrito','Distrito n.º'],['iglesia','Iglesia local'],['lider','Presidente o líder de Caballeros'],['tel','Teléfono / WhatsApp'],
+  ['pasado','Cantidad de caballeros el trimestre pasado','n'],['activos','Caballeros activos este trimestre','n'],['nuevos','Nuevos integrados','n'],['inact','Caballeros inactivos o alejados','n'],
+  ['reun','Reuniones realizadas','n'],['asist','Promedio de asistencia a las reuniones','n'],['visLider','Visitas realizadas por el líder','n'],
+  ['retm','Retiros y ayunos realizados por el ministerio','n'],['meta','Meta para el próximo trimestre'],['obs','Logros y observaciones','a']],
+ act:['Reuniones de caballeros','Oración y ayuno','Retiros / Encuentros'],
+ rec:[['comp','Actividades de compañerismo'],['social','Proyectos sociales / ayuda'],['evang','Actividades evangelísticas']]});
+
+mk({id:'crecimiento',tag:'GC',yo:'Soy participante',rep:'Reporte trimestral de Grupo de Crecimiento',datosT:'Datos del grupo de crecimiento',nomT:'Informe: integrantes del grupo',
+ personal:[
+  {k:'n',l:'Nombre completo'},
+  {k:'re',l:'Reuniones a las que asististe',t:'num',sum:'Asistencias a reuniones'},
+  {k:'v',l:'Visitas hechas o recibidas',t:'num',sum:'Visitas hechas o recibidas',lid:'visLider'},
+  {k:'inv',l:'Personas que invitaste',t:'num',sum:'Personas invitadas'},
+  {k:'nuevo',l:'¿Eres nuevo integrante del grupo?',t:'sino',cont:'Nuevos integrantes (según informes)'},
+  {k:'serv',l:'Participación o servicio en el grupo',t:'area',lista:'Participación y servicio',ph:'Dirigir, enseñar, anfitrión, alabanza…'},
+  {k:'seg',l:'Seguimiento: necesidades, peticiones de oración o avances',t:'area',lista:'Seguimiento de participantes'},
+  {k:'t',l:'Testimonio (opcional)',t:'area',testi:1}],
+ datos:[['grupo','Nombre del grupo'],['lider','Líder responsable'],['ubic','Ubicación'],['iglesia','Iglesia local'],['tel','Teléfono / WhatsApp'],
+  ['pasado','Participantes el trimestre pasado','n'],['activos','Participantes este trimestre','n'],['nuevos','Nuevos integrantes','n'],
+  ['asist','Promedio de asistencia','n'],['reun','Reuniones realizadas','n'],['visLider','Visitas realizadas por el grupo','n'],
+  ['meta','Meta para el próximo trimestre'],['obs','Observaciones','a'],['res','Resultados del período','a']],
+ auto:{nuevos:'nuevo'},
+ act:['Reuniones del grupo','Estudios bíblicos','Evangelismo / visitas'],
+ rec:[['conv','Convivios / compañerismo'],['social','Ayuda social'],['otras','Otras actividades']]});
+
+/* --- Motor común --- */
+function limpiar(c,x){
+  if(!x||typeof x!=='object')return null;
+  const p=String(x.p||''),a=p.slice(-4),tri=p.slice(0,-5);
+  if(!/^\d{4}$/.test(a)||!T.includes(tri))return null;
+  const o={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p};
+  c.personal.forEach(f=>{
+    const v=String(x[f.k]??'').trim();
+    o[f.k]=f.t==='num'?((v!==''&&isFinite(+v)&&+v>=0)?String(+v):''):v.slice(0,1500);
+  });
+  return o.n?o:null;
+}
+function mrep(c){
+  const S=st(c.id),b=mb(c.id),q=T[S.t],d=b.d[q]||{},p=q+' '+anio,r=Object.values(b.r).filter(x=>x.p===p);
+  const num=a=>a.map((x,i)=>[i+1,x]),suma=k=>r.reduce((t,x)=>t+(+x[k]||0),0),cuenta=k=>r.filter(x=>x[k]==='Sí').length;
+  const nombres=[...r.map(x=>x.n),...lin(d.nombres)];
+  const tf=c.personal.find(f=>f.testi);
+  const testi=tf?[...r.filter(x=>x[tf.k]).map(x=>x.n+': '+x[tf.k]),...lin(d.testi)]:[];
+  const val=k=>(!d[k]&&c.auto&&c.auto[k])?cuenta(c.auto[k]):(d[k]||'');
+  const sec=[[c.datosT,['Dato','Valor'],c.datos.map(([k,l])=>[l,val(k)])]];
+  if(c.act)sec.push(['Actividades realizadas',['Actividad','Dentro del templo','Fuera del templo'],c.act.map((a,i)=>[a,d['d'+i]||'',d['f'+i]||''])]);
+  if(c.rec)sec.push(['Actividades complementarias',['Actividad','Valor'],c.rec.map(([k,l])=>[l,d[k]||''])]);
+  const res=[['Informes personales recibidos',r.length]];
+  c.personal.forEach(f=>{
+    if(f.sum)res.push([f.sum+(f.lid?' (informes + líder)':''),suma(f.k)+(f.lid?(+d[f.lid]||0):0)]);
+    if(f.cont)res.push([f.cont,cuenta(f.k)]);
+  });
+  sec.push(['Resumen de informes',['Dato','Total'],res]);
+  sec.push([c.nomT,['N.º','Nombre'],num(nombres)]);
+  if(tf)sec.push(['Testimonios',['N.º','Testimonio'],num(testi)]);
+  c.personal.filter(f=>f.lista).forEach(f=>sec.push([f.lista,['Nombre','Respuesta'],r.filter(x=>x[f.k]).map(x=>[x.n,x[f.k]])]));
+  return {sec,r,nombres,testi,tf,d,p,cuenta};
+}
+const campoP=(f,v)=>{
+  v=esc(v??'');const id='m_'+f.k,L=esc(f.l);
+  if(f.t==='num')return `<label>${L}<input id="${id}" type="number" min="0" inputmode="numeric" value="${v}"></label>`;
+  if(f.t==='sino')return `<label>${L}<select id="${id}"><option value="">Elige</option>${['Sí','No'].map(o=>`<option${v===o?' selected':''}>${o}</option>`).join('')}</select></label>`;
+  if(f.t==='area')return `<label>${L}<textarea id="${id}" rows="3" placeholder="${esc(f.ph||'')}">${v}</textarea></label>`;
+  return `<label>${L}<input id="${id}" value="${v}" placeholder="${esc(f.ph||'')}"></label>`;
+};
+const campoD=(c,k,l,t,v,dis,aut)=>{
+  const a=`data-mk="${c.id}|${k}"`,L=esc(l),V=esc(v??'');
+  if(t==='a')return `<label>${L}<textarea ${a} rows="3"${dis}>${V}</textarea></label>`;
+  return `<label>${L}<input ${a} ${t==='n'?'type="number" min="0" step="any" inputmode="decimal"':''} value="${V}"${aut!==undefined?` placeholder="Se calcula solo: ${aut}"`:''}${dis}></label>`;
+};
+const tablaH=([t,h,f])=>`<section class="card"><h2>${esc(t)}</h2><table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${f.map(l=>`<tr>${l.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></section>`;
+function vMod(c){
+  const S=st(c.id),R=ro(),dis=R?' disabled':'',{sec,r,tf,d,p,cuenta}=mrep(c);
+  let h=`<label>Trimestre de ${anio}<select id="mtri" data-c="${c.id}">${T.map((t,i)=>`<option value="${i}"${i===S.t?' selected':''}>${t}</option>`).join('')}</select></label>
+  <div class="tabs">${[['personal',c.yo],['lider','Soy líder'],['rep','Reporte']].map(([k,n])=>`<button data-a="m|${c.id}|tab|${k}" aria-selected="${S.p===k}">${n}</button>`).join('')}</div>`;
+  if(S.p==='personal')h+=`<section class="card" id="m_form"><h2>${S.edit?'EDITANDO INFORME':'MI INFORME PERSONAL'}</h2>${c.personal.map(f=>campoP(f,S.f[f.k])).join('')}
+   ${S.edit?`<button class="main" data-a="m|${c.id}|guardar">Guardar cambios</button><button class="main sec" data-a="m|${c.id}|cancel">Cancelar edición</button>`:`<button class="main" data-a="m|${c.id}|guardar"${dis}>Guardar en este teléfono</button>`}
+   <button class="main" data-a="m|${c.id}|copiar">Copiar mi informe para mi líder</button>${S.sal?`<textarea rows="6" readonly>${esc(S.sal)}</textarea>`:''}</section>`;
+  if(S.p==='lider')h+=`<section class="card"><h2>Informes recibidos</h2>
+   <label>Pega aquí los mensajes (uno o varios)<textarea id="m_pegar" rows="4"${dis}>${esc(S.pegar)}</textarea></label>
+   <button class="main" data-a="m|${c.id}|agregar"${dis}>Agregar informes</button>
+   <ul class="lst">${r.map(x=>`<li><span>${esc(x.n)}</span><span><button data-a="m|${c.id}|edit|${x.id}"${dis}>Editar</button> <button class="sec" data-a="m|${c.id}|del|${x.id}"${dis}>Quitar</button></span></li>`).join('')||'<li>Todavía no hay informes en este trimestre.</li>'}</ul>
+   ${S.conf?`<div class="al"><p>¿Quitar el informe de ${esc((mb(c.id).r[S.conf]||{}).n||'')}? Solo se recupera con un respaldo.</p><button class="main" data-a="m|${c.id}|delok">Sí, quitar</button><button class="main" data-a="m|${c.id}|cancelconf">No, cancelar</button></div>`:''}
+   <label>Agregar otros nombres (uno por línea)<textarea data-mk="${c.id}|nombres" rows="2"${dis}>${esc(d.nombres)}</textarea></label>
+   ${tf?`<label>Agregar otros testimonios (uno por línea)<textarea data-mk="${c.id}|testi" rows="3"${dis}>${esc(d.testi)}</textarea></label>`:''}
+   <h2 style="margin-top:16px">${esc(c.datosT)}</h2>${c.datos.map(([k,l,t])=>campoD(c,k,l,t,d[k],dis,c.auto&&c.auto[k]?cuenta(c.auto[k]):undefined)).join('')}
+   <h2 style="margin-top:16px">Actividades realizadas</h2><table><tr><th>Actividad</th><th>Dentro</th><th>Fuera</th></tr>${c.act.map((a,i)=>`<tr><td>${esc(a)}</td><td><input type="number" min="0" data-mk="${c.id}|d${i}" value="${esc(d['d'+i])}" aria-label="${esc(a)} dentro"${dis}></td><td><input type="number" min="0" data-mk="${c.id}|f${i}" value="${esc(d['f'+i])}" aria-label="${esc(a)} fuera"${dis}></td></tr>`).join('')}</table>
+   <h2 style="margin-top:16px">Actividades complementarias</h2>${c.rec.map(([k,l])=>campoD(c,k,l,'',d[k],dis)).join('')}</section>`;
+  if(S.p==='rep')h+=`<section class="card"><button class="main" data-a="m|${c.id}|pdf">Descargar PDF</button><button class="main" data-a="m|${c.id}|wa">Copiar reporte para WhatsApp</button>${S.wt?`<textarea rows="8" readonly>${esc(S.wt)}</textarea>`:''}</section>
+   <h2 style="margin-top:16px">Trimestre: ${esc(p)}</h2>${sec.map(tablaH).join('')}`;
+  return h;
+}
+const leerForm=c=>{const f={};c.personal.forEach(fl=>{const e=$('m_'+fl.k);f[fl.k]=e?e.value.trim():''});return f};
+ACC.m=async arg=>{
+  const [id,op,...rest]=arg.split('|'),c=MODS[id],x=rest.join('|');if(!c)return;
+  const S=st(id);
+  try{
+    if($('m_form'))S.f=leerForm(c);
+    if(op==='tab'){S.p=x;S.conf=null}
+    else if(op==='cancel'){S.edit=null;S.f={};S.sal=''}
+    else if(op==='cancelconf'){S.conf=null}
+    else if(op==='guardar'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      if(!S.f.n){msg='Escribe el nombre completo.';return}
+      const b=mb(id),base=S.edit?b.r[S.edit]:null,p=base?base.p:pm(c);
+      if(S.edit&&!base){msg='Ese informe ya no existe.';S.edit=null;return}
+      if(Object.values(b.r).some(y=>y.p===p&&y.n.toLowerCase()===S.f.n.toLowerCase()&&y.id!==S.edit)){msg=`Ya hay un informe de ${S.f.n} en este trimestre. Edítalo desde la pestaña Soy líder.`;return}
+      const o=limpiar(c,{...S.f,p});if(base)o.id=base.id;
+      b.r[o.id]=o;Datos.escribir(cajon(id),b);
+      msg=base?'Cambios guardados.':'Informe guardado en este teléfono.';S.edit=null;S.f={};S.sal='';
+    }
+    else if(op==='copiar'){
+      if(!S.f.n){msg='Escribe tu nombre completo.';return}
+      const o=limpiar(c,{...S.f,p:pm(c)}),y={p:o.p};c.personal.forEach(f=>y[f.k]=o[f.k]);
+      S.sal=`Informe de ${o.n} (${o.p})\n#${c.tag}#${JSON.stringify(y)}#FIN#`;
+      await copiar(S.sal,'Copiado. Pégalo en el WhatsApp de tu líder.','Copia el texto de abajo y envíalo a tu líder.');
+    }
+    else if(op==='agregar'){
+      const txt=$('m_pegar').value,re=new RegExp('#'+c.tag+'#(\\{.*?\\})#FIN#','gs');
+      let n=0,dup=0,mal=0,fuera=0;
+      for(const m of txt.matchAll(re)){
+        let o=null;try{o=limpiar(c,JSON.parse(m[1]))}catch(e){}
+        if(!o){mal++;continue}
+        const a=o.p.slice(-4);
+        if(!DB.anios[a]||DB.anios[a].estado==='cerrado'){fuera++;continue}
+        const bb=mb(id,a);
+        if(Object.values(bb.r).some(y=>y.p===o.p&&y.n.toLowerCase()===o.n.toLowerCase())){dup++;continue}
+        bb.r[o.id]=o;Datos.escribir(cajon(id),bb,a);n++;
+      }
+      const extra=[dup?`${dup} ya estaba(n) registrado(s); si hay que cambiarlo usa Editar`:'',fuera?`${fuera} son de un año que no está abierto en este teléfono`:'',mal?`${mal} no se pudieron leer`:''].filter(Boolean).join('. ');
+      msg=(n?`${n} informe(s) agregado(s).`:'No se agregó ningún informe.')+(extra?' '+extra+'.':'');
+      S.pegar=n?'':txt;if(!txt.includes('#FIN#'))msg='No se encontró ningún informe. Copia el mensaje completo, hasta #FIN#.';
+    }
+    else if(op==='edit'){
+      if(ro())return;const o=mb(id).r[x];if(!o)return;
+      S.f={...o};S.edit=x;S.p='personal';S.sal='';
+    }
+    else if(op==='del'){if(!ro())S.conf=x}
+    else if(op==='delok'){
+      if(ro())return;const b=mb(id);delete b.r[S.conf];Datos.escribir(cajon(id),b);
+      if(S.edit===S.conf){S.edit=null;S.f={}}S.conf=null;msg='Informe quitado.';
+    }
+    else if(op==='pdf'){
+      const {sec,p}=mrep(c);
+      try{await pdf(c.rep,'Trimestre: '+p,sec,nomArchivo(c.rep+' '+p)+'.pdf');msg='PDF listo. Adjúntalo en WhatsApp como documento.'}
+      catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}
+    }
+    else if(op==='wa'){
+      const {sec,p}=mrep(c);S.wt=waTexto(c.rep,p,sec);
+      await copiar(S.wt,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='mtri'&&t.dataset.c){const id=t.dataset.c,S=st(id);if($('m_form')&&MODS[id])S.f=leerForm(MODS[id]);S.t=+t.value;S.conf=null;pintar();return}
+  if(t.dataset.mk&&!ro()){
+    const [id,k]=t.dataset.mk.split('|');if(!MODS[id])return;
+    const b=mb(id),d=(b.d[T[st(id).t]]??={});d[k]=t.value;Datos.escribir(cajon(id),b);
+    if(k==='nombres'||k==='testi')pintar();
+  }
+});
+for(const id of Object.keys(MODS))VISTAS['reportes.'+id]=()=>vMod(MODS[id]);
+
+/* ===== OTRO: reporte sencillo de cualquier ministerio (nombre escrito a mano) ===== */
+const OF=[['min','Nombre del ministerio','t'],['resp','Nombre del responsable o líder','t'],['integ','Cantidad de integrantes','n'],['reun','Reuniones realizadas','n'],['act','Actividades realizadas (cantidad)','n'],['actd','Descripción de las actividades','a'],['vis','Visitas realizadas','n'],['part','Participación y servicio','a'],['logros','Logros y observaciones','a']];
+const ob=(a=anio)=>Datos.leer(cajon('otro'),a)||{rep:{}};
+const NUM=v=>(v!==''&&isFinite(+v)&&+v>=0)?String(+v):'';
+function olimpiar(x,p){
+  const o={id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p};
+  OF.forEach(([k,,t])=>{const v=String(x[k]??'').trim();o[k]=t==='n'?NUM(v):v.slice(0,3000)});
+  return o.min?o:null;
+}
+const osec=x=>[['Datos generales',['Dato','Valor'],[['Ministerio',x.min],['Responsable o líder',x.resp],['Trimestre',x.p]]],
+  ['Cifras del trimestre',['Dato','Valor'],[['Integrantes',x.integ],['Reuniones realizadas',x.reun],['Actividades realizadas',x.act],['Visitas realizadas',x.vis]]],
+  ['Actividades realizadas (detalle)',['Descripción'],[[x.actd]]],['Participación y servicio',['Descripción'],[[x.part]]],['Logros y observaciones',['Descripción'],[[x.logros]]]];
+const leerOtro=()=>{const f={};OF.forEach(([k])=>{const e=$('m_'+k);f[k]=e?e.value.trim():''});const q=$('m_q');if(q)f.q=q.value;return f};
+function vOtro(){
+  const S=st('otro'),R=ro(),dis=R?' disabled':'',b=ob();
+  let h=`<div class="tabs">${[['nuevo','Nuevo reporte'],['lista','Mis reportes']].map(([k,n])=>`<button data-a="o|tab|${k}" aria-selected="${S.p===k}">${n}</button>`).join('')}</div>`;
+  if(S.p==='nuevo'){
+    const f=S.f,q=f.q!==undefined&&f.q!==''?+f.q:(S.t<4?S.t:trimActual());
+    const campo=([k,l,t])=>{const v=esc(f[k]??'');
+      if(t==='a')return `<label>${esc(l)}<textarea id="m_${k}" rows="3">${v}</textarea></label>`;
+      if(t==='n')return `<label>${esc(l)}<input id="m_${k}" type="number" min="0" inputmode="numeric" value="${v}"></label>`;
+      return `<label>${esc(l)}<input id="m_${k}" value="${v}"${k==='min'?' list="m_dl" placeholder="Evangelismo, Misiones, Alabanza, Ujieres…"':''}></label>`};
+    const [c1,c2,...resto]=OF;
+    h+=`<section class="card" id="m_form"><h2>${S.edit?'EDITANDO REPORTE':'REPORTE DE MINISTERIO'}</h2>
+     ${campo(c1)}<datalist id="m_dl">${['Evangelismo','Misiones','Alabanza','Ujieres','Escuela dominical','Intercesión','Multimedia'].map(x=>`<option value="${x}">`).join('')}</datalist>${campo(c2)}
+     <div class="dos"><label>Año<input value="${anio}" disabled></label><label>Trimestre<select id="m_q">${T.map((t,i)=>`<option value="${i}"${i===q?' selected':''}>${t}</option>`).join('')}</select></label></div>
+     ${resto.map(campo).join('')}
+     <button class="main" data-a="o|guardar"${S.edit?'':dis}>${S.edit?'Guardar cambios':'Guardar reporte'}</button>${S.edit?'<button class="main sec" data-a="o|cancel">Cancelar edición</button>':''}</section>`;
+  }
+  if(S.p==='lista'){
+    const q=S.t,lst=Object.values(b.rep).filter(x=>q===4||x.p===T[q]+' '+anio).sort((a,c)=>T.indexOf(a.p.slice(0,-5))-T.indexOf(c.p.slice(0,-5))||a.min.localeCompare(c.min));
+    h+=`<label>Ver<select id="mtri" data-c="otro">${T.map((t,i)=>`<option value="${i}"${i===q?' selected':''}>${t}</option>`).join('')}<option value="4"${q===4?' selected':''}>Todo el año ${anio}</option></select></label>
+    <p class="sub" style="margin-top:12px">${lst.length} reporte(s)</p>`;
+    h+=lst.map(x=>`<section class="card"><h2>${esc(x.min)}</h2><p class="sub">${esc(x.p)}${x.resp?' · '+esc(x.resp):''}</p>
+      <table>${[['Integrantes',x.integ],['Reuniones realizadas',x.reun],['Actividades realizadas',x.act],['Visitas realizadas',x.vis]].map(([a,v])=>`<tr><th>${a}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+      ${[['Descripción de las actividades',x.actd],['Participación y servicio',x.part],['Logros y observaciones',x.logros]].filter(a=>a[1]).map(([a,v])=>`<p><b>${a}</b></p><p class="txt">${esc(v)}</p>`).join('')}
+      <button class="main" data-a="o|pdf|${x.id}">Descargar PDF</button><button class="main" data-a="o|wa|${x.id}">Copiar para WhatsApp</button>
+      <button data-a="o|edit|${x.id}"${dis}>Editar</button> <button class="sec" data-a="o|del|${x.id}"${dis}>Quitar</button>
+      ${S.wt&&S.wt.id===x.id?`<textarea rows="8" readonly>${esc(S.wt.t)}</textarea>`:''}
+      ${S.conf===x.id?`<div class="al"><p>¿Quitar el reporte de ${esc(x.min)}? Solo se recupera con un respaldo.</p><button class="main" data-a="o|delok">Sí, quitar</button><button class="main" data-a="o|cancelconf">No, cancelar</button></div>`:''}</section>`).join('')||'<p class="sub">No hay reportes en esta selección.</p>';
+  }
+  return h;
+}
+VISTAS['reportes.otro']=vOtro;
+ACC.o=async arg=>{
+  const [op,...rest]=arg.split('|'),x=rest.join('|'),S=st('otro');
+  try{
+    if($('m_form'))S.f=leerOtro();
+    if(op==='tab'){S.p=x;S.conf=null;S.wt=''}
+    else if(op==='cancel'){S.edit=null;S.f={}}
+    else if(op==='cancelconf'){S.conf=null}
+    else if(op==='guardar'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      const f=S.f;if(!f.min){msg='Escribe el nombre del ministerio.';return}
+      const q=+(f.q||0),p=T[q]+' '+anio,b=ob(),base=S.edit?b.rep[S.edit]:null;
+      if(S.edit&&!base){msg='Ese reporte ya no existe.';S.edit=null;return}
+      if(Object.values(b.rep).some(y=>y.p===p&&y.min.toLowerCase()===f.min.toLowerCase()&&y.id!==S.edit)){msg=`Ya hay un reporte de ${f.min} en ese trimestre. Edítalo desde Mis reportes.`;return}
+      const o=olimpiar(f,p);if(base)o.id=base.id;
+      b.rep[o.id]=o;Datos.escribir(cajon('otro'),b);
+      msg=base?'Cambios guardados.':'Reporte guardado.';S.edit=null;S.f={};S.p='lista';S.t=q;S.wt='';
+    }
+    else if(op==='edit'){
+      if(ro())return;const o=ob().rep[x];if(!o)return;
+      S.f={...o,q:String(T.indexOf(o.p.slice(0,-5)))};S.edit=x;S.p='nuevo'
+    }
+    else if(op==='del'){if(!ro())S.conf=x}
+    else if(op==='delok'){
+      if(ro())return;const b=ob();delete b.rep[S.conf];Datos.escribir(cajon('otro'),b);S.conf=null;msg='Reporte quitado.';
+    }
+    else if(op==='pdf'){
+      const o=ob().rep[x];if(!o)return;
+      try{await pdf('Reporte trimestral: '+o.min,'Trimestre: '+o.p,osec(o),nomArchivo('Reporte '+o.min+' '+o.p)+'.pdf');msg='PDF listo. Adjúntalo en WhatsApp como documento.'}
+      catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}
+    }
+    else if(op==='wa'){
+      const o=ob().rep[x];if(!o)return;
+      S.wt={id:x,t:waTexto('Reporte trimestral: '+o.min,o.p,osec(o))};
+      await copiar(S.wt.t,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+
+/* ===== FINANZAS =====
+   Cada parte guarda en su propio cajón, por año: finanzas.ingresos, finanzas.egresos (con cuentas por pagar) y finanzas.diezmos.
+   Los diezmos NUNCA se suman a ingresos ni al resumen. Los montos se suman en centavos para evitar errores de decimales. */
+const FM=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const cts=v=>Math.round((parseFloat(v)||0)*100);
+const fmt=c=>(c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const monto=v=>{const n=Math.round(parseFloat(v)*100)/100;return isFinite(n)&&n>=0?n:NaN};
+const mesDe=f=>+String(f).slice(5,7)-1;
+const hoyISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sumC=l=>l.reduce((t,x)=>t+cts(x.m),0);
+const fi=(a=anio)=>Datos.leer('finanzas.ingresos',a)||{mov:{},fondo:{}};
+const fe=(a=anio)=>Datos.leer('finanzas.egresos',a)||{mov:{},cxp:{}};
+const fd=(a=anio)=>Datos.leer('finanzas.diezmos',a)||{m:{}};
+const fechaOk=f=>/^\d{4}-\d{2}-\d{2}$/.test(f||'')&&f.slice(0,4)===anio&&!isNaN(new Date(f));
+const fechaDef=m=>{const h=new Date();if(String(h.getFullYear())===anio&&(m===12||h.getMonth()===m))return hoyISO();return anio+'-'+String((m===12?0:m)+1).padStart(2,'0')+'-01'};
+const fCorta=f=>f.slice(8,10)+'/'+f.slice(5,7)+'/'+f.slice(0,4);
+const CING=['Ofrendas por culto','Siembras','Donaciones','Ingresos por actividades financieras','Otros'];
+const egrConceptos=()=>{const e=(DB.config&&DB.config.egrExtra)||['',''];return ['Ayuda benéfica a hermanos',...e.filter(Boolean),'Otros']};
+const KI={
+ ing:{cajon:'finanzas.ingresos',get:()=>fi(),rot:'ingreso',tit:'Reporte de ingresos'},
+ egr:{cajon:'finanzas.egresos',get:()=>fe(),rot:'egreso',tit:'Reporte de egresos'}};
+const mesAct=new Date().getMonth();
+const FS={mes:mesAct,dz:mesAct,per:'m'+mesAct,
+ ing:{f:{},edit:null,conf:null,wt:''},egr:{tab:'pagados',f:{},edit:null,conf:null,wt:''},
+ cxp:{f:{},edit:null,conf:null,pagar:null,pf:{}},dzc:false,dzw:''};
+const etiqMes=m=>m===12?'Todo el año '+anio:FM[m]+' '+anio;
+const filtrarMov=(mov,mes)=>Object.values(mov).filter(x=>mes===12||mesDe(x.f)===mes).sort((a,b)=>a.f.localeCompare(b.f)||a.id.localeCompare(b.id));
+const porConcepto=l=>{const m={};l.forEach(x=>m[x.c]=(m[x.c]||0)+cts(x.m));return Object.entries(m)};
+const filasMov=l=>l.map(x=>[fCorta(x.f),x.c,x.d||'',fmt(cts(x.m))]);
+const waFin=(titulo,sub,secs)=>`*${IGL}*\n${titulo}\n${sub}`+secs.map(([n,h,f])=>'\n\n*'+n+'*\n'+f.map(l=>l.filter(x=>x!=='').join(' - ')).join('\n')).join('');
+const selMes=(id,val,todo)=>`<label>Mes<select id="${id}" data-fs="${id==='fdz'?'dz':'mes'}">${FM.map((m,i)=>`<option value="${i}"${i===val?' selected':''}>${m}</option>`).join('')}${todo?`<option value="12"${val===12?' selected':''}>Todo el año ${anio}</option>`:''}</select></label>`;
+const moneyIn=(id,v,dis)=>`<div class="moneda"><b>$</b><input id="${id}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(v??'')}"${dis||''}></div>`;
+
+/* --- Ingresos y Egresos (mismo funcionamiento) --- */
+const leerMov=()=>({f:$('f_fecha')?.value||'',c:$('f_c')?.value||'',d:($('f_d')?.value||'').trim(),m:$('f_m')?.value??''});
+function formMov(kind,dis){
+  const S=FS[kind],f=S.f,ing=kind==='ing',cs=ing?CING:egrConceptos();
+  const c=f.c||cs[0],lista=cs.includes(c)?cs:[...cs,c];
+  return `<section class="card" id="f_form"><h2>${S.edit?'EDITANDO ':'NUEVO '}${ing?'INGRESO':'EGRESO'}</h2>
+  <label>${ing?'Fecha':'Fecha de la salida'}<input id="f_fecha" type="date" min="${anio}-01-01" max="${anio}-12-31" value="${esc(f.f||fechaDef(FS.mes))}"></label>
+  <label>Concepto<select id="f_c">${lista.map(x=>`<option${x===c?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <label>Descripción u observación<input id="f_d" value="${esc(f.d||'')}"></label>
+  <label>${ing?'Monto recibido':'Monto pagado'}${moneyIn('f_m',f.m)}</label>
+  <button class="main" data-a="fm|${kind}|guardar"${S.edit?'':dis}>${S.edit?'Guardar cambios':(ing?'Guardar ingreso':'Guardar egreso')}</button>
+  ${S.edit?`<button class="main sec" data-a="fm|${kind}|cancel">Cancelar edición</button>`:''}</section>`;
+}
+function listaMov(kind,dis){
+  const S=FS[kind],ing=kind==='ing',mes=FS.mes,l=filtrarMov(KI[kind].get().mov,mes),tot=sumC(l);
+  const pc=porConcepto(l);
+  const conf=S.conf&&KI[kind].get().mov[S.conf];
+  return `<section class="card"><h2>${ing?'Ingresos':'Egresos pagados'} de ${esc(etiqMes(mes))}</h2>
+  ${l.length?`<table>${l.map(x=>`<tr><td>${esc(x.f.slice(8,10)+'/'+x.f.slice(5,7))}</td><td><b>${esc(x.c)}</b>${x.d?`<br><small>${esc(x.d)}</small>`:''}</td><td class="r">${fmt(cts(x.m))}</td><td><button data-a="fm|${kind}|edit|${x.id}"${dis}>Editar</button><br><button class="sec" data-a="fm|${kind}|del|${x.id}"${dis}>Quitar</button></td></tr>`).join('')}</table>`:'<p class="sub">No hay movimientos en esta selección.</p>'}
+  ${conf?`<div class="al"><p>¿Quitar este ${KI[kind].rot} de ${fmt(cts(conf.m))} (${esc(conf.c)}, ${fCorta(conf.f)})? Solo se recupera con un respaldo.</p><button class="main" data-a="fm|${kind}|delok">Sí, quitar</button><button class="main" data-a="fm|${kind}|cancelconf">No, cancelar</button></div>`:''}
+  ${pc.length?`<p><b>Por concepto</b></p><table>${pc.map(([c,v])=>`<tr><td>${esc(c)}</td><td class="r">${fmt(v)}</td></tr>`).join('')}</table>`:''}
+  <p class="tot">TOTAL ${ing?'DE INGRESOS':'DE EGRESOS PAGADOS'}: <b id="f_tot">${fmt(tot)}</b></p>
+  <button class="main" data-a="fm|${kind}|pdf">Descargar PDF</button><button class="main" data-a="fm|${kind}|wa">Copiar para WhatsApp</button>
+  ${S.wt?`<textarea rows="8" readonly>${esc(S.wt)}</textarea>`:''}</section>`;
+}
+function vIng(){
+  const R=ro(),dis=R?' disabled':'',b=fi(),mes=FS.mes,fo=b.fondo[mes];
+  let h=selMes('fmes',mes,true);
+  if(mes<12)h+=`<section class="card"><h2>Fondo de ofrenda del mes pasado</h2><p class="sub">Dinero que sobró del mes anterior y quedó disponible para ${FM[mes]}. Se guarda aparte: no se mezcla con lo recibido en el mes.</p>
+   <label>Monto del fondo${moneyIn('f_fondo',fo?fo.m:'',dis)}</label><label>Observación (opcional)<input id="f_fondoo" value="${esc((fo&&fo.o)||'')}"${dis}></label>
+   <button class="main" data-a="fm|ing|fondo"${dis}>Guardar fondo</button><p class="sub">${fo?'Fondo registrado para '+FM[mes]+': '+fmt(cts(fo.m)):'Todavía no hay fondo registrado para '+FM[mes]+'.'}</p></section>`;
+  return h+formMov('ing',dis)+listaMov('ing',dis);
+}
+function vCxp(dis){
+  const S=FS.cxp,b=fe(),f=S.f,all=Object.values(b.cxp),hoyS=hoyISO();
+  const pend=all.filter(x=>x.estado==='pendiente').sort((a,c)=>(a.v||'9999').localeCompare(c.v||'9999')||a.id.localeCompare(c.id));
+  const pag=all.filter(x=>x.estado==='pagada').sort((a,c)=>(c.pf||'').localeCompare(a.pf||''));
+  const otros=Object.entries(DB.datos['finanzas.egresos']||{}).filter(([a,v])=>a!==anio&&Object.values(v.cxp||{}).some(x=>x.estado==='pendiente')).map(([a,v])=>a+' ('+Object.values(v.cxp).filter(x=>x.estado==='pendiente').length+')');
+  const item=x=>{
+    const venc=x.v?(x.estado==='pendiente'&&x.v<hoyS?'<span class="pill mal">Vencida</span> ':'')+'Vence: '+fCorta(x.v):'Sin fecha de vencimiento';
+    return `<section class="card"><h2>${esc(x.n)} <span class="pill${x.estado==='pagada'?' ok2':''}">${x.estado==='pagada'?'Pagada':'Pendiente'}</span></h2>
+    ${x.d?`<p class="txt">${esc(x.d)}</p>`:''}<p class="sub">${x.estado==='pagada'?'Pagada el '+fCorta(x.pf)+' por '+fmt(cts(x.pm))+' (ya está en los egresos)':venc}</p>
+    <p><b>${x.estado==='pagada'?'Monto original: ':'Monto pendiente: '}${fmt(cts(x.m))}</b></p>
+    ${x.estado==='pendiente'?`<button class="main" data-a="fc|pagar|${x.id}"${dis}>Marcar como pagada</button><button data-a="fc|edit|${x.id}"${dis}>Editar</button> `:''}<button class="sec" data-a="fc|del|${x.id}"${dis}>Quitar</button>
+    ${S.pagar===x.id?`<div class="al"><p>Al confirmar, el pago se registra en los egresos pagados.</p><label>Fecha de pago<input id="p_f" type="date" min="${anio}-01-01" max="${anio}-12-31" value="${esc(S.pf.f||fechaDef(12))}"></label><label>Monto pagado${moneyIn('p_m',S.pf.m!==undefined?S.pf.m:x.m)}</label><button class="main" data-a="fc|pagok">Confirmar pago</button><button class="main" data-a="fc|cancelpagar">Cancelar</button></div>`:''}
+    ${S.conf===x.id?`<div class="al"><p>¿Quitar esta cuenta${x.estado==='pagada'?' (el egreso ya registrado no se borra)':''}? Solo se recupera con un respaldo.</p><button class="main" data-a="fc|delok">Sí, quitar</button><button class="main" data-a="fc|cancelconf">No, cancelar</button></div>`:''}</section>`};
+  return `<section class="card" id="c_form"><h2>${S.edit?'EDITANDO CUENTA POR PAGAR':'NUEVA CUENTA POR PAGAR'}</h2>
+   <label>Nombre o concepto de la cuenta<input id="c_n" value="${esc(f.n||'')}"></label><label>Descripción<input id="c_d" value="${esc(f.d||'')}"></label>
+   <label>Monto pendiente${moneyIn('c_m',f.m)}</label><label>Fecha de vencimiento (si corresponde)<input id="c_v" type="date" value="${esc(f.v||'')}"></label>
+   <button class="main" data-a="fc|guardar"${S.edit?'':dis}>${S.edit?'Guardar cambios':'Guardar cuenta'}</button>${S.edit?'<button class="main sec" data-a="fc|cancel">Cancelar edición</button>':''}</section>
+   <p class="tot">TOTAL PENDIENTE: <b>${fmt(pend.reduce((t,x)=>t+cts(x.m),0))}</b><br><small>No se suma a los egresos hasta que se registre como pagada.</small></p>
+   ${otros.length?`<p class="al">Hay cuentas pendientes en otro año: ${esc(otros.join(', '))}. Cambia el año arriba para verlas.</p>`:''}
+   <h2 style="margin-top:16px">Pendientes</h2>${pend.map(item).join('')||'<p class="sub">No hay cuentas pendientes.</p>'}
+   <h2 style="margin-top:16px">Pagadas</h2>${pag.map(item).join('')||'<p class="sub">Todavía no hay cuentas pagadas.</p>'}`;
+}
+function vEgr(){
+  const R=ro(),dis=R?' disabled':'',S=FS.egr,ex=(DB.config&&DB.config.egrExtra)||['',''];
+  let h=selMes('fmes',FS.mes,true)+`<div class="tabs">${[['pagados','Egresos pagados'],['cuentas','Cuentas por pagar']].map(([k,n])=>`<button data-a="fm|egr|tab|${k}" aria-selected="${S.tab===k}">${n}</button>`).join('')}</div>`;
+  if(S.tab==='cuentas')return h+vCxp(dis);
+  return h+`<section class="card"><h2>Conceptos de egresos</h2><p class="sub">Incluidos: Ayuda benéfica a hermanos y Otros. Aquí escribes los nombres de los dos conceptos adicionales.</p>
+   <label>Concepto adicional 1<input id="x_1" value="${esc(ex[0]||'')}"></label><label>Concepto adicional 2<input id="x_2" value="${esc(ex[1]||'')}"></label>
+   <button class="main" data-a="fm|egr|nombres">Guardar nombres</button></section>`+formMov('egr',dis)+listaMov('egr',dis);
+}
+function secMov(kind){
+  const mes=FS.mes,ing=kind==='ing',b=KI[kind].get(),l=filtrarMov(b.mov,mes),tot=sumC(l);
+  const res=[];
+  if(ing&&mes<12){const fo=fi().fondo[mes];res.push(['Fondo de ofrenda del mes pasado (aparte)',fmt(cts(fo&&fo.m))])}
+  res.push([ing?'Total de ingresos recibidos':'Total de egresos pagados',fmt(tot)]);
+  const pc=porConcepto(l).map(([c,v])=>[c,fmt(v)]);
+  const sec=[['Resumen',['Dato','Monto'],res],['Por concepto',['Concepto','Monto'],pc.length?pc:[['Sin movimientos','']]],
+   ['Detalle de '+(ing?'ingresos':'egresos'),['Fecha','Concepto','Descripción','Monto'],l.length?filasMov(l):[['','Sin movimientos','','']]]];
+  if(!ing){
+    const pend=Object.values(b.cxp).filter(x=>x.estado==='pendiente');
+    sec.push(['Cuentas por pagar pendientes (no incluidas en los egresos)',['Cuenta','Descripción','Vence','Monto'],pend.length?pend.map(x=>[x.n,x.d||'',x.v?fCorta(x.v):'',fmt(cts(x.m))]):[['Sin cuentas pendientes','','','']]]);
+  }
+  return sec;
+}
+ACC.fm=async arg=>{
+  const [kind,op,...rest]=arg.split('|'),x=rest.join('|'),K=KI[kind],S=FS[kind];if(!K)return;
+  try{
+    if($('f_form'))S.f=leerMov();
+    if(op==='tab'){S.tab=x;S.conf=null}
+    else if(op==='cancel'){S.edit=null;S.f={}}
+    else if(op==='cancelconf'){S.conf=null}
+    else if(op==='guardar'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      const f=S.f;
+      if(!fechaOk(f.f)){msg='Escribe una fecha dentro del año '+anio+'.';return}
+      const m=monto(f.m);if(!(m>0)){msg='Escribe un monto mayor que cero.';return}
+      if(!f.c){msg='Elige el concepto.';return}
+      const b=K.get();
+      if(S.edit&&!b.mov[S.edit]){msg='Ese registro ya no existe.';S.edit=null;return}
+      const id=S.edit||newId('f');
+      b.mov[id]={...(b.mov[id]||{}),id,f:f.f,c:f.c,d:f.d.slice(0,300),m};
+      Datos.escribir(K.cajon,b);
+      msg=(S.edit?'Cambios guardados.':(kind==='ing'?'Ingreso':'Egreso')+' guardado.');
+      S.edit=null;S.f={};if(FS.mes!==12)FS.mes=mesDe(f.f);
+    }
+    else if(op==='edit'){
+      if(ro())return;const o=K.get().mov[x];if(!o)return;S.f={f:o.f,c:o.c,d:o.d||'',m:o.m};S.edit=x;
+    }
+    else if(op==='del'){if(!ro())S.conf=x}
+    else if(op==='delok'){
+      if(ro())return;const b=K.get(),o=b.mov[S.conf];
+      if(o){delete b.mov[S.conf];if(kind==='egr'&&o.cxp&&b.cxp[o.cxp]){const c=b.cxp[o.cxp];c.estado='pendiente';delete c.pf;delete c.pm;delete c.eid}Datos.escribir(K.cajon,b)}
+      if(S.edit===S.conf){S.edit=null;S.f={}}S.conf=null;msg=(kind==='ing'?'Ingreso':'Egreso')+' quitado.';
+    }
+    else if(op==='fondo'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      const v=$('f_fondo').value,o=$('f_fondoo').value.trim().slice(0,200),b=fi();
+      if(v===''){delete b.fondo[FS.mes];msg='Fondo quitado.'}
+      else{const m=monto(v);if(isNaN(m)){msg='Escribe un monto válido para el fondo.';return}b.fondo[FS.mes]={m,o};msg='Fondo de ofrenda del mes pasado guardado.'}
+      Datos.escribir('finanzas.ingresos',b);
+    }
+    else if(op==='nombres'){
+      DB.config??={};DB.config.egrExtra=[$('x_1').value.trim().slice(0,60),$('x_2').value.trim().slice(0,60)];guardar();msg='Nombres de los conceptos adicionales guardados.';
+    }
+    else if(op==='pdf'){
+      const lab=etiqMes(FS.mes);
+      try{await pdf(K.tit,'Período: '+lab,secMov(kind),nomArchivo(K.tit+' '+lab)+'.pdf');msg='PDF listo. Adjúntalo en WhatsApp como documento.'}
+      catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}
+    }
+    else if(op==='wa'){
+      S.wt=waFin(K.tit,'Período: '+etiqMes(FS.mes),secMov(kind));
+      await copiar(S.wt,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+const leerCxp=()=>({n:($('c_n')?.value||'').trim(),d:($('c_d')?.value||'').trim(),m:$('c_m')?.value??'',v:$('c_v')?.value||''});
+ACC.fc=async arg=>{
+  const [op,...rest]=arg.split('|'),x=rest.join('|'),S=FS.cxp;
+  try{
+    if($('c_form'))S.f=leerCxp();
+    if(op==='cancel'){S.edit=null;S.f={}}
+    else if(op==='cancelconf'){S.conf=null}
+    else if(op==='cancelpagar'){S.pagar=null;S.pf={}}
+    else if(op==='guardar'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      const f=S.f;if(!f.n){msg='Escribe el nombre o concepto de la cuenta.';return}
+      const m=monto(f.m);if(!(m>0)){msg='Escribe un monto pendiente mayor que cero.';return}
+      if(f.v&&!/^\d{4}-\d{2}-\d{2}$/.test(f.v)){msg='La fecha de vencimiento no es válida.';return}
+      const b=fe();if(S.edit&&!b.cxp[S.edit]){msg='Esa cuenta ya no existe.';S.edit=null;return}
+      const id=S.edit||newId('c');
+      b.cxp[id]={...(b.cxp[id]||{estado:'pendiente'}),id,n:f.n.slice(0,150),d:f.d.slice(0,300),m,v:f.v};
+      Datos.escribir('finanzas.egresos',b);msg=S.edit?'Cambios guardados.':'Cuenta por pagar guardada como pendiente.';S.edit=null;S.f={};
+    }
+    else if(op==='edit'){
+      if(ro())return;const c=fe().cxp[x];if(!c||c.estado!=='pendiente')return;S.f={n:c.n,d:c.d||'',m:c.m,v:c.v||''};S.edit=x;
+    }
+    else if(op==='pagar'){if(!ro()){S.pagar=x;S.pf={}}}
+    else if(op==='pagok'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      const pf={f:$('p_f')?.value||'',m:$('p_m')?.value??''};S.pf=pf;
+      if(!fechaOk(pf.f)){msg='Escribe una fecha de pago dentro del año '+anio+'.';return}
+      const m=monto(pf.m);if(!(m>0)){msg='Escribe el monto pagado (mayor que cero).';return}
+      const b=fe(),c=b.cxp[S.pagar];if(!c||c.estado!=='pendiente'){msg='Esa cuenta ya no está pendiente.';S.pagar=null;return}
+      const eid=newId('f');
+      b.mov[eid]={id:eid,f:pf.f,c:'Otros',d:('Pago de cuenta: '+c.n+(c.d?' - '+c.d:'')).slice(0,300),m,cxp:c.id};
+      c.estado='pagada';c.pf=pf.f;c.pm=m;c.eid=eid;
+      Datos.escribir('finanzas.egresos',b);S.pagar=null;S.pf={};msg='Cuenta pagada: ya aparece en los egresos pagados.';
+    }
+    else if(op==='del'){if(!ro())S.conf=x}
+    else if(op==='delok'){
+      if(ro())return;const b=fe();delete b.cxp[S.conf];Datos.escribir('finanzas.egresos',b);
+      if(S.edit===S.conf){S.edit=null;S.f={}}S.conf=null;msg='Cuenta quitada.';
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+
+/* --- Diezmos: listado mensual de 70 hermanos, separado de todo lo demás --- */
+const dzDatos=(mes,a=anio)=>{const m=(fd(a).m[mes])||{};return {n:Array.from({length:70},(_,i)=>(m.n&&m.n[i])||''),v:Array.from({length:70},(_,i)=>(m.v&&m.v[i])||''),o3:m.o3||'',oe:m.oe||''}};
+const dzTotal=d=>d.v.reduce((t,v)=>t+cts(v),0);
+function dzLeer(){
+  const n=Array(70).fill(''),v=Array(70).fill('');
+  document.querySelectorAll('[data-dz]').forEach(e=>{
+    const [k,i]=e.dataset.dz.split('|');
+    if(k==='n')n[+i]=e.value.trim().slice(0,80);
+    else if(e.value!==''){const m=monto(e.value);if(isNaN(m))e.value='';else v[+i]=String(m)}
+  });
+  const of={};
+  document.querySelectorAll('[data-dzo]').forEach(e=>{
+    if(e.value===''){of[e.dataset.dzo]='';return}
+    const m=monto(e.value);if(isNaN(m)||m<0){e.value='';of[e.dataset.dzo]=''}else of[e.dataset.dzo]=String(m);
+  });
+  return {n,v,o3:of.o3||'',oe:of.oe||''};
+}
+function dzGuardar(){
+  if(ro()||!$('dz_tab'))return;
+  const d=dzLeer(),b=fd(),vacio=d.n.every(x=>!x)&&d.v.every(x=>!x)&&!d.o3&&!d.oe;
+  if(vacio&&!b.m[FS.dz])return;
+  b.m[FS.dz]=d;Datos.escribir('finanzas.diezmos',b);
+}
+function dzComp(){
+  let acum=0;const comp=FM.map((m,i)=>{const d=dzDatos(i),t=dzTotal(d);acum+=t;return [m,t,d.v.filter(Boolean).length,acum]});
+  return `<h2>Comparación de meses ${anio}</h2><table><tr><th>Mes</th><th class="r">Total</th><th class="r">Acumulado</th></tr>${comp.map(([m,t,n,a],i)=>`<tr${i===FS.dz?' style="font-weight:700"':''}><td>${m}<br><small>${n} hermano(s)</small></td><td class="r">${fmt(t)}</td><td class="r">${fmt(a)}</td></tr>`).join('')}</table>`;
+}
+function vDz(){
+  const R=ro(),dis=R?' disabled':'',mes=FS.dz,d=dzDatos(mes),tot=dzTotal(d);
+  return selMes('fdz',mes,false)+`<section class="card" id="dz_of"><h2>Ofrendas de ${FM[mes]} ${anio}</h2>
+  <p class="sub">Estas dos ofrendas se anotan aparte. No se suman a los diezmos y salen por separado en el PDF.</p>
+  <label>Total ofrenda 3er Domingo:<div class="moneda"><b>$</b><input data-dzo="o3" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(d.o3)}"${dis}></div></label>
+  <label>Total ofrenda Escuela de líderes:<div class="moneda"><b>$</b><input data-dzo="oe" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(d.oe)}"${dis}></div></label></section>
+  <section class="card"><h2>Diezmos de ${FM[mes]} ${anio}</h2>
+  <p class="sub">Escribe el nombre y lo que diezmó cada hermano. El total se suma solo y se guarda por mes y año. Este registro no se mezcla con ingresos ni egresos.</p>
+  <table id="dz_tab"><tr><th>N.º</th><th>Nombre del hermano</th><th>Diezmo</th></tr>${d.n.map((n,i)=>`<tr><td>${i+1}</td><td><input data-dz="n|${i}" maxlength="80" value="${esc(n)}" aria-label="Nombre ${i+1}"${dis}></td><td><div class="moneda"><b>$</b><input data-dz="v|${i}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(d.v[i])}" aria-label="Diezmo ${i+1}"${dis}></div></td></tr>`).join('')}</table>
+  <p class="tot">TOTAL DE DIEZMOS DEL MES: <b id="dz_tot">${fmt(tot)}</b></p>
+  <button class="main" data-a="fd|guardar"${dis}>Guardar listado</button><button class="main" data-a="fd|pdf">Descargar PDF</button><button class="main" data-a="fd|wa">Copiar para WhatsApp</button>
+  <button class="main sec" data-a="fd|vaciar"${dis}>Vaciar el listado de este mes</button>
+  ${FS.dzc?`<div class="al"><p>¿Vaciar todos los nombres y montos de ${FM[mes]} ${anio}? Las dos ofrendas de arriba no se borran. Solo se recupera con un respaldo.</p><button class="main" data-a="fd|vaciarok">Sí, vaciar</button><button class="main" data-a="fd|cancelc">No, cancelar</button></div>`:''}
+  ${FS.dzw?`<textarea rows="8" readonly>${esc(FS.dzw)}</textarea>`:''}</section>
+  <section class="card" id="dz_comp">${dzComp()}</section>`;
+}
+async function dzPDF(mes){
+  const d=dzDatos(mes),tot=dzTotal(d),doc=new jspdf.jsPDF(),L=x=>String(x??'').replace(/[^\n\x20-\xFF]/g,'');
+  doc.setFont('helvetica','normal').setFontSize(10).text(IGL,105,12,{align:'center'});
+  doc.setFont('helvetica','bold').setFontSize(18).text('REPORTE DE DIEZMOS',105,22,{align:'center'});
+  doc.setFontSize(13).text('Mes: '+FM[mes],105,30,{align:'center'});
+  doc.text('Año: '+anio,105,37,{align:'center'});
+  doc.autoTable({startY:43,head:[['N.º','Nombre del hermano','Diezmo ($)']],body:d.n.map((n,i)=>[i+1,L(n),d.v[i]?fmt(cts(d.v[i])):'']),
+   foot:[['','TOTAL DE DIEZMOS DEL MES',fmt(tot)]],showFoot:'lastPage',theme:'grid',styles:{fontSize:9,cellPadding:1.4},
+   headStyles:{fillColor:[21,42,122]},footStyles:{fillColor:[229,165,10],textColor:[21,33,61],fontStyle:'bold'},
+   columnStyles:{0:{cellWidth:16,halign:'center'},2:{halign:'right',cellWidth:44}}});
+  let y=doc.lastAutoTable.finalY+10;
+  if(y>250){doc.addPage();y=20}
+  doc.setFont('helvetica','bold').setFontSize(11).text('Total ofrenda 3er Domingo: '+fmt(cts(d.o3||0)),14,y);
+  doc.text('Total ofrenda Escuela de líderes: '+fmt(cts(d.oe||0)),14,y+7);
+  y+=21;
+  doc.setFont('helvetica','normal').setFontSize(11).text('Tesorera: ____________________      Pastor: ____________________',14,y);
+  const n=doc.getNumberOfPages?doc.getNumberOfPages():1;
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8).text('Página '+i+' de '+n,196,290,{align:'right'})}
+  await archivo(nomArchivo('Reporte de Diezmos '+FM[mes]+' '+anio)+'.pdf',doc.output('blob'));
+}
+ACC.fd=async op=>{
+  try{
+    if($('dz_tab'))dzGuardar();
+    if(op==='guardar'){if(ro()){msg='Este año está cerrado: solo consulta.';return}msg=`Listado de ${FM[FS.dz]} ${anio} guardado. Total: ${fmt(dzTotal(dzDatos(FS.dz)))}.`}
+    else if(op==='pdf'){try{await dzPDF(FS.dz);msg='PDF listo. Envíalo al pastor como documento.'}catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}}
+    else if(op==='wa'){
+      const d=dzDatos(FS.dz),lns=d.n.map((n,i)=>(n||d.v[i])?`${i+1}. ${n||'(sin nombre)'}: ${d.v[i]?fmt(cts(d.v[i])):'$0.00'}`:null).filter(Boolean);
+      FS.dzw=`*REPORTE DE DIEZMOS*\n*${IGL}*\nMes: ${FM[FS.dz]}\nAño: ${anio}\n\n${lns.join('\n')||'(sin registros)'}\n\n*TOTAL DE DIEZMOS DEL MES: ${fmt(dzTotal(d))}*\nTotal ofrenda 3er Domingo: ${fmt(cts(d.o3||0))}\nTotal ofrenda Escuela de líderes: ${fmt(cts(d.oe||0))}`;
+      await copiar(FS.dzw,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+    }
+    else if(op==='vaciar'){if(!ro())FS.dzc=true}
+    else if(op==='cancelc'){FS.dzc=false}
+    else if(op==='vaciarok'){
+      if(ro())return;const b=fd(),m0=b.m[FS.dz]||{};if(m0.o3||m0.oe)b.m[FS.dz]={n:Array(70).fill(''),v:Array(70).fill(''),o3:m0.o3||'',oe:m0.oe||''};else delete b.m[FS.dz];Datos.escribir('finanzas.diezmos',b);FS.dzc=false;msg='Listado de '+FM[FS.dz]+' vaciado (las ofrendas aparte se conservan).';
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+
+/* --- Resumen general (sin diezmos) --- */
+const rango=p=>p==='a'?[0,11]:p[0]==='t'?[+p[1]*3,+p[1]*3+2]:[+p.slice(1),+p.slice(1)];
+const etiqPer=p=>p==='a'?'Año '+anio:p[0]==='t'?T[+p[1]]+' '+anio:FM[+p.slice(1)]+' '+anio;
+function calcRes(per){
+  const [a,z]=rango(per),bi=fi(),be=fe(),en=x=>{const m=mesDe(x.f);return m>=a&&m<=z};
+  const li=Object.values(bi.mov).filter(en),le=Object.values(be.mov).filter(en),ti=sumC(li),te=sumC(le);
+  const meses=[];for(let m=a;m<=z;m++){const i=sumC(li.filter(x=>mesDe(x.f)===m)),e=sumC(le.filter(x=>mesDe(x.f)===m));meses.push([FM[m],fmt(i),fmt(e),fmt(i-e)])}
+  return {a,z,li,le,ti,te,neto:ti-te,fondo:cts(bi.fondo[a]&&bi.fondo[a].m),meses,multi:z>a,lab:etiqPer(per)};
+}
+function secRes(r){
+  const sec=[['Resumen general',['Concepto','Monto'],[
+   [r.multi?'Fondo de ofrenda del mes pasado (aparte, al inicio de '+FM[r.a]+')':'Fondo de ofrenda del mes pasado (aparte)',fmt(r.fondo)],
+   ['Total de ingresos',fmt(r.ti)],['Total de egresos',fmt(r.te)],['Neto disponible (ingresos - egresos)',fmt(r.neto)],
+   ['Neto disponible + fondo del mes pasado',fmt(r.neto+r.fondo)]]]];
+  if(r.multi)sec.push(['Por mes',['Mes','Ingresos','Egresos','Neto'],r.meses]);
+  const pi=porConcepto(r.li).map(([c,v])=>[c,fmt(v)]),pe=porConcepto(r.le).map(([c,v])=>[c,fmt(v)]);
+  sec.push(['Ingresos por concepto',['Concepto','Monto'],pi.length?pi:[['Sin movimientos','']]],['Egresos por concepto',['Concepto','Monto'],pe.length?pe:[['Sin movimientos','']]]);
+  const ord=l=>[...l].sort((a,b)=>a.f.localeCompare(b.f));
+  sec.push(['Detalle de ingresos',['Fecha','Concepto','Descripción','Monto'],r.li.length?filasMov(ord(r.li)):[['','Sin movimientos','','']]],
+   ['Detalle de egresos',['Fecha','Concepto','Descripción','Monto'],r.le.length?filasMov(ord(r.le)):[['','Sin movimientos','','']]]);
+  const pend=Object.values(fe().cxp).filter(x=>x.estado==='pendiente');
+  sec.push(['Cuentas por pagar pendientes (no incluidas en los egresos)',['Cuenta','Descripción','Vence','Monto'],pend.length?pend.map(x=>[x.n,x.d||'',x.v?fCorta(x.v):'',fmt(cts(x.m))]):[['Sin cuentas pendientes','','','']]]);
+  return sec;
+}
+function vRes(){
+  const r=calcRes(FS.per),opts=[...FM.map((m,i)=>['m'+i,m]),...T.map((t,i)=>['t'+i,'Trimestre: '+t]),['a','Todo el año '+anio]];
+  return `<label>Período<select id="fper" data-fs="per">${opts.map(([v,l])=>`<option value="${v}"${v===FS.per?' selected':''}>${l}</option>`).join('')}</select></label>
+  <section class="card"><h2>Resumen: ${esc(r.lab)}</h2>
+  <table class="kpi"><tr><td>Fondo de ofrenda del mes pasado${r.multi?' (al inicio de '+FM[r.a]+')':''}<br><small>Aparte: no es dinero recibido en el período</small></td><td class="r" id="r_fondo">${fmt(r.fondo)}</td></tr>
+  <tr><td><b>Total de ingresos</b></td><td class="r" id="r_ing"><b>${fmt(r.ti)}</b></td></tr>
+  <tr><td><b>Total de egresos</b></td><td class="r" id="r_egr"><b>${fmt(r.te)}</b></td></tr>
+  <tr><td><b>Neto disponible</b><br><small>ingresos - egresos</small></td><td class="r${r.neto<0?' neg':''}" id="r_neto"><b>${fmt(r.neto)}</b></td></tr>
+  <tr><td>Neto disponible + fondo del mes pasado</td><td class="r" id="r_netof">${fmt(r.neto+r.fondo)}</td></tr></table>
+  <p class="sub">Los diezmos y las cuentas por pagar pendientes no están incluidos.</p>
+  ${r.multi?`<p><b>Por mes</b></p><table><tr><th>Mes</th><th class="r">Ingresos</th><th class="r">Egresos</th><th class="r">Neto</th></tr>${r.meses.map(l=>`<tr><td>${l[0]}</td><td class="r">${l[1]}</td><td class="r">${l[2]}</td><td class="r">${l[3]}</td></tr>`).join('')}</table>`:''}
+  <button class="main" data-a="fr|pdf">Descargar PDF</button><button class="main" data-a="fr|wa">Copiar para WhatsApp</button>
+  ${FS.rw?`<textarea rows="8" readonly>${esc(FS.rw)}</textarea>`:''}</section>`;
+}
+ACC.fr=async op=>{
+  try{
+    const r=calcRes(FS.per),tit='Reporte financiero';
+    if(op==='pdf'){try{await pdf(tit,'Período: '+r.lab,secRes(r),nomArchivo(tit+' '+r.lab)+'.pdf');msg='PDF listo. Adjúntalo en WhatsApp como documento.'}catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}}
+    else if(op==='wa'){
+      FS.rw=waFin(tit,'Período: '+r.lab,secRes(r).slice(0,r.multi?2:1));
+      await copiar(FS.rw,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+Object.assign(VISTAS,{'finanzas.ingresos':vIng,'finanzas.egresos':vEgr,'finanzas.diezmos':vDz,'finanzas.resumen':vRes});
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.fs){
+    if(t.dataset.fs==='dz')dzGuardar();
+    const k=sub==='ingresos'?'ing':'egr';
+    if($('f_form')&&FS[k]){FS[k].f=leerMov();if(!FS[k].edit)FS[k].f.f=''}
+    if(t.dataset.fs==='mes')FS.mes=+t.value;else if(t.dataset.fs==='dz'){FS.dz=+t.value;FS.dzc=false;FS.dzw=''}else FS.per=t.value;
+    FS.ing.conf=null;FS.egr.conf=null;FS.cxp.conf=null;FS.cxp.pagar=null;FS.ing.wt='';FS.egr.wt='';FS.rw='';
+    pintar();return;
+  }
+  if(t.dataset.dzo){dzGuardar();return}
+  if(t.dataset.dz){dzGuardar();const d=$('dz_tab')?dzDatos(FS.dz):null;if(d&&$('dz_tot'))$('dz_tot').textContent=fmt(dzTotal(d));if($('dz_comp'))$('dz_comp').innerHTML=dzComp()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.dz&&t.dataset.dz.startsWith('v|')){
+    let c=0;document.querySelectorAll('[data-dz^="v|"]').forEach(i=>{c+=cts(i.value)});
+    if($('dz_tot'))$('dz_tot').textContent=fmt(c);
+  }
+});
+
+/* ===== ACTIVIDADES =====
+   Cuatro cajones separados, por año: actividades.calendario, actividades.servicios, actividades.campanas, actividades.especiales.
+   Una actividad debe empezar y terminar dentro del mismo año (para cruzar de año se registra en dos partes). */
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const TIPOS=['Actividad Pro Fondo','Actividad Bien Social','Retiro congregacional','Otros'];
+const MINS=['Jóvenes','Damas','Caballeros','Adolescentes','Familia','Nuevos Creyentes','Evangelismo'];
+const pad2=n=>String(n).padStart(2,'0');
+const pISO=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const toISO=dt=>dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate());
+const addDias=(s,n)=>{const d=pISO(s);d.setDate(d.getDate()+n);return toISO(d)};
+const mesTxt=m=>FM[m].toLowerCase();
+const corta=s=>{const d=pISO(s);return d.getDate()+' de '+mesTxt(d.getMonth())};
+const larga=s=>corta(s)+' de '+pISO(s).getFullYear();
+const fValida=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&toISO(pISO(s))===s;
+const fAnio=s=>fValida(s)&&s.slice(0,4)===anio;
+function rangoFechas(i,f){
+  if(!f||f===i)return corta(i);
+  const a=pISO(i),b=pISO(f);
+  if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())return a.getDate()+' al '+b.getDate()+' de '+mesTxt(a.getMonth());
+  return corta(i)+' al '+corta(f);
+}
+function semanaTxt(sun){
+  const fin=addDias(sun,6),a=pISO(sun),b=pISO(fin);
+  if(a.getFullYear()!==b.getFullYear())return 'Semana del '+larga(sun)+' al '+larga(fin);
+  if(a.getMonth()===b.getMonth())return 'Semana del '+a.getDate()+' al '+b.getDate()+' de '+mesTxt(a.getMonth())+' de '+a.getFullYear();
+  return 'Semana del '+corta(sun)+' al '+corta(fin)+' de '+a.getFullYear();
+}
+const AC={
+ cal:{cajon:'actividades.calendario',tit:'Programación anual de actividades',campos:['n','i','f','d','o'],
+  lab:{n:'Nombre de la actividad',i:'Fecha de inicio',f:'Fecha de finalización (si abarca varios días)',d:'Descripción o detalles',o:'Observaciones adicionales'}},
+ camp:{cajon:'actividades.campanas',tit:'Programación de campañas y avivamientos',campos:['n','i','f','lugar','d','o'],
+  lab:{n:'Nombre de la campaña o avivamiento',i:'Fecha de inicio',f:'Fecha de finalización',lugar:'Lugar donde se realizará',d:'Detalles',o:'Observaciones'}},
+ esp:{cajon:'actividades.especiales',tit:'Actividades especiales',campos:['tipo','n','i','f','lugar','d'],
+  lab:{tipo:'Tipo de actividad especial',n:'Título (opcional)',i:'Fecha',f:'Fecha de finalización (si abarca varios días)',lugar:'Lugar',d:'Detalles'}}
+};
+const AS={cal:{ab:{[mesAct]:true},sel:null,f:{},edit:null,conf:null},esp:{ab:{[mesAct]:true},sel:null,f:{},edit:null,conf:null,filtro:'todos'},
+ camp:{mes:mesAct,sel:null,f:{},edit:null,conf:null},sv:{sem:null,wt:''}};
+const detLab=t=>({'Actividad Pro Fondo':'Detalle de la actividad, su propósito y la información necesaria','Actividad Bien Social':'Detalles de la actividad','Retiro congregacional':'Detalles del retiro'}[t]||'Descripción de la actividad');
+const lugLab=t=>t==='Actividad Bien Social'?'Lugar donde se realizará':t==='Retiro congregacional'?'Lugar del retiro':'Lugar (si aplica)';
+const abj=(ns,a=anio)=>Datos.leer(AC[ns].cajon,a)||{ev:{}};
+const listaEv=ns=>Object.values(abj(ns).ev).sort((a,b)=>a.i.localeCompare(b.i)||(a.n||'').localeCompare(b.n||''));
+const evMes=(ns,m,filtrar)=>{
+  const p=anio+'-'+pad2(m+1)+'-01',u=anio+'-'+pad2(m+1)+'-'+pad2(new Date(+anio,m+1,0).getDate());
+  return listaEv(ns).filter(e=>e.i<=u&&e.f>=p&&(!(filtrar&&ns==='esp')||AS.esp.filtro==='todos'||e.tipo===AS.esp.filtro));
+};
+const selV=ns=>{const s=AS[ns].sel;return s&&s.startsWith(anio+'-')?s:null};
+function gridMes(ns,m){
+  const evs=evMes(ns,m,true),sel=selV(ns),y=+anio,primero=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),hoyS=hoyISO();
+  let h=`<table class="cal"><tr>${['D','L','M','M','J','V','S'].map(x=>`<th>${x}</th>`).join('')}</tr><tr>`;
+  for(let i=0;i<primero;i++)h+='<td></td>';
+  for(let d=1;d<=n;d++){
+    const iso=anio+'-'+pad2(m+1)+'-'+pad2(d),c=(primero+d-1)%7,cant=evs.filter(e=>e.i<=iso&&iso<=e.f).length;
+    h+=`<td><button class="dia${cant?' ev':''}${iso===sel?' sel':''}${iso===hoyS?' hoy':''}" data-a="ac|${ns}|sel|${iso}" aria-label="${d} de ${mesTxt(m)} de ${anio}${cant?', '+cant+' actividad(es)':''}">${d}${cant?'<i class="pt"></i>':''}</button></td>`;
+    if(c===6&&d<n)h+='</tr><tr>';
+  }
+  const resto=(primero+n)%7;if(resto)for(let i=resto;i<7;i++)h+='<td></td>';
+  return h+'</tr></table>';
+}
+const SEEN=new Set();
+function evItem(ns,e,dis,conf){
+  const mostrar=conf==='panel'||(conf&&!SEEN.has(e.id)&&SEEN.add(e.id));
+  const S=AS[ns],esp=ns==='esp',tit=esp?e.tipo+(e.n?': '+e.n:''):e.n;
+  return `<li><div class="fila"><div><b>${esc(tit)}</b><br><small>${esc(rangoFechas(e.i,e.f))}${e.lugar?' · '+esc(e.lugar):''}</small>${e.d?`<div class="txt">${esc(e.d)}</div>`:''}${e.o?`<div class="txt"><i>${esc(e.o)}</i></div>`:''}</div>
+  <div><button data-a="ac|${ns}|edit|${e.id}"${dis}>Editar</button><button class="sec" data-a="ac|${ns}|del|${e.id}"${dis}>Quitar</button></div></div>
+  ${mostrar&&S.conf===e.id?`<div class="al"><p>¿Quitar «${esc(e.n||e.tipo)}» (${esc(rangoFechas(e.i,e.f))})? Solo se recupera con un respaldo.</p><button class="main" data-a="ac|${ns}|delok">Sí, quitar</button><button class="main" data-a="ac|${ns}|cancelconf">No, cancelar</button></div>`:''}</li>`;
+}
+function formAct(ns,dis){
+  const S=AS[ns],C=AC[ns],f=S.f,esp=ns==='esp',tipo=TIPOS.includes(f.tipo)?f.tipo:TIPOS[0];
+  const di=v=>esc(v&&String(v).startsWith(anio+'-')?v:'');
+  const campo=k=>{
+    const L=esc(k==='d'&&esp?detLab(tipo):k==='lugar'&&esp?lugLab(tipo):(k==='i'&&esp&&tipo==='Actividad Bien Social')?'Día en que se realizará':C.lab[k]);
+    if(k==='tipo')return `<label>${L}<select id="a_tipo">${TIPOS.map(t=>`<option${t===tipo?' selected':''}>${t}</option>`).join('')}</select></label>`;
+    if(k==='i'||k==='f')return `<label>${L}<input id="a_${k}" type="date" min="${anio}-01-01" max="${anio}-12-31" value="${di(f[k])}"></label>`;
+    if(k==='d'||k==='o')return `<label>${L}<textarea id="a_${k}" rows="${k==='d'&&esp?6:3}">${esc(f[k]||'')}</textarea></label>`;
+    return `<label>${L}<input id="a_${k}" value="${esc(f[k]||'')}"></label>`;
+  };
+  return `<div id="a_form"><h2>${S.edit?'EDITANDO':'NUEVA'} ${esp?'ACTIVIDAD ESPECIAL':ns==='camp'?'CAMPAÑA':'ACTIVIDAD'}</h2>${C.campos.map(campo).join('')}
+  <button class="main" data-a="ac|${ns}|guardar"${S.edit?'':dis}>${S.edit?'Guardar cambios':'Guardar'}</button>${S.edit?`<button class="main sec" data-a="ac|${ns}|cancel">Cancelar edición</button>`:''}</div>`;
+}
+const leerAct=ns=>{const f={};AC[ns].campos.forEach(k=>{const e=$('a_'+k);f[k]=e?(k==='i'||k==='f'||k==='tipo'?e.value:e.value.trim()):''});return f};
+function panelDia(ns,dis){
+  const sel=selV(ns);if(!sel)return '';
+  const del=listaEv(ns).filter(e=>e.i<=sel&&sel<=e.f);
+  return `<div class="panel" id="a_panel"><h2>${DIAS[pISO(sel).getDay()]} ${esc(larga(sel))}</h2>
+   ${del.length?`<p><b>Registrado en este día</b></p><ul class="evl">${del.map(e=>evItem(ns,e,dis,'panel')).join('')}</ul>`:'<p class="sub">No hay nada registrado este día.</p>'}${formAct(ns,dis)}</div>`;
+}
+function mesSec(ns,m,dis){
+  const S=AS[ns],abierto=ns==='camp'||S.ab[m],evs=evMes(ns,m,true),sel=selV(ns);
+  const selM=!!sel&&pISO(sel).getMonth()===m;
+  const head=ns==='camp'?`<h2>${FM[m]} ${anio}</h2>`:`<button class="mhead" data-a="ac|${ns}|mes|${m}" aria-expanded="${!!abierto}"><span>${abierto?'▾':'▸'} ${FM[m]}</span><span>${evs.length?evs.length+' registro(s)':'—'}</span></button>`;
+  if(!abierto)return `<div>${head}</div>`;
+  return `<section class="card" data-mes="${m}">${head}${gridMes(ns,m)}
+   <p><b>${ns==='camp'?'Campañas':ns==='esp'?'Actividades especiales':'Actividades'} de ${mesTxt(m)}</b></p>
+   ${evs.length?`<ul class="evl">${evs.map(e=>evItem(ns,e,dis,!(sel&&e.i<=sel&&sel<=e.f))).join('')}</ul>`:'<p class="sub">Todavía no hay nada registrado este mes.</p>'}
+   ${selM?panelDia(ns,dis):''}</section>`;
+}
+function vCal(){
+  SEEN.clear();
+  const dis=ro()?' disabled':'';
+  return `<section class="card"><h2>Calendario ${anio}</h2><p class="sub">Toca un mes para abrirlo y un día para programar una actividad. Los días con actividad aparecen marcados.</p>
+  <button class="main" data-a="ac|cal|nueva"${dis}>Nueva actividad</button><button class="main" data-a="ac|cal|pdf">Descargar PDF del año</button></section>`+FM.map((_,m)=>mesSec('cal',m,dis)).join('');
+}
+function vEsp(){
+  SEEN.clear();
+  const dis=ro()?' disabled':'';
+  return `<section class="card"><h2>Actividades especiales ${anio}</h2><p class="sub">Pro Fondo, Bien Social, Retiro congregacional y Otros. Toca un día del calendario para asociarlo a una fecha.</p>
+  <label>Ver<select id="esptipo"><option value="todos">Todas</option>${TIPOS.map(t=>`<option${AS.esp.filtro===t?' selected':''}>${t}</option>`).join('')}</select></label>
+  <button class="main" data-a="ac|esp|nueva"${dis}>Nueva actividad especial</button><button class="main" data-a="ac|esp|pdf">Descargar PDF</button></section>`+FM.map((_,m)=>mesSec('esp',m,dis)).join('');
+}
+function vCamp(){
+  SEEN.clear();
+  const dis=ro()?' disabled':'',S=AS.camp,todas=listaEv('camp');
+  return `<section class="card"><h2>Campañas y avivamientos ${anio}</h2><p class="sub">Calendario propio, separado del calendario general.</p>
+  <label>Mes<select id="acmes">${FM.map((m,i)=>`<option value="${i}"${i===S.mes?' selected':''}>${m}</option>`).join('')}</select></label>
+  <button class="main" data-a="ac|camp|nueva"${dis}>Nueva campaña</button><button class="main" data-a="ac|camp|pdf">Descargar PDF</button></section>`+mesSec('camp',S.mes,dis)+
+  `<section class="card"><h2>Todas las campañas de ${anio}</h2>${todas.length?`<ul class="evl">${todas.map(e=>evItem('camp',e,dis,!(selV('camp')&&e.i<=selV('camp')&&selV('camp')<=e.f))).join('')}</ul>`:'<p class="sub">Todavía no hay campañas registradas.</p>'}</section>`;
+}
+ACC.ac=async arg=>{
+  const [ns,op,...r]=arg.split('|'),x=r.join('|'),S=AS[ns],C=AC[ns];if(!C)return;
+  try{
+    if($('a_form'))S.f=leerAct(ns);
+    const abrir=iso=>{const m=pISO(iso).getMonth();if(ns==='camp')S.mes=m;else S.ab[m]=true};
+    if(op==='mes'){S.ab[+x]=!S.ab[+x];if(!S.ab[+x]&&S.sel&&S.sel.startsWith(anio+'-')&&pISO(S.sel).getMonth()===+x)S.sel=null}
+    else if(op==='sel'){if(S.edit){S.edit=null;S.f={}}S.f={...S.f,i:x,f:x};S.sel=x;abrir(x)}
+    else if(op==='nueva'){const d=anio===String(new Date().getFullYear())?hoyISO():anio+'-01-01';S.edit=null;S.f={i:d,f:d};S.sel=d;abrir(d)}
+    else if(op==='cancel'){S.edit=null;S.f={}}
+    else if(op==='cancelconf'){S.conf=null}
+    else if(op==='guardar'){
+      if(ro()){msg='Este año está cerrado: solo consulta.';return}
+      const f=S.f,esp=ns==='esp';
+      if(!esp&&!f.n){msg='Escribe el nombre de la '+(ns==='camp'?'campaña o avivamiento.':'actividad.');return}
+      if(esp&&!f.n&&!f.d){msg='Escribe el título o los detalles de la actividad.';return}
+      if(!fAnio(f.i)){msg='Elige una fecha de inicio dentro del año '+anio+'.';return}
+      const fin=f.f||f.i;
+      if(!fAnio(fin)){msg='La fecha de finalización debe estar dentro del año '+anio+'.';return}
+      if(fin<f.i){msg='La fecha de finalización no puede ser anterior a la de inicio.';return}
+      const b=abj(ns);if(S.edit&&!b.ev[S.edit]){msg='Ese registro ya no existe.';S.edit=null;return}
+      const id=S.edit||newId('a'),rec={id,i:f.i,f:fin};
+      C.campos.forEach(k=>{if(k!=='i'&&k!=='f')rec[k]=String(f[k]||'').slice(0,k==='d'||k==='o'?2000:200)});
+      if(esp&&!TIPOS.includes(rec.tipo))rec.tipo=TIPOS[0];
+      b.ev[id]=rec;Datos.escribir(C.cajon,b);
+      msg=S.edit?'Cambios guardados.':'Guardado: '+rangoFechas(rec.i,rec.f)+'.';
+      S.edit=null;S.f={};S.sel=rec.i;abrir(rec.i);
+    }
+    else if(op==='edit'){
+      if(ro())return;const e=abj(ns).ev[x];if(!e)return;S.f={...e};S.edit=x;S.sel=e.i;S.conf=null;abrir(e.i);
+    }
+    else if(op==='del'){if(!ro())S.conf=x}
+    else if(op==='delok'){
+      if(ro())return;const b=abj(ns);delete b.ev[S.conf];Datos.escribir(C.cajon,b);
+      if(S.edit===S.conf){S.edit=null;S.f={}}S.conf=null;msg='Quitado.';
+    }
+    else if(op==='pdf'){
+      let secs=[],sub='Año '+anio;
+      const fila4=e=>[rangoFechas(e.i,e.f),e.n||'',e.lugar||'',[e.d,e.o].filter(Boolean).join('\n')];
+      if(ns==='cal'){
+        secs=FM.map((M,m)=>{const l=evMes('cal',m,false);return [M+' '+anio,['Fechas','Actividad','Descripción / observaciones'],l.length?l.map(e=>[rangoFechas(e.i,e.f),e.n,[e.d,e.o].filter(Boolean).join('\n')]):[['','Sin actividades programadas','']]]});
+      }else if(ns==='camp'){
+        FM.forEach((M,m)=>{const l=evMes('camp',m,false);if(l.length)secs.push([M+' '+anio,['Fechas','Campaña','Lugar','Detalles'],l.map(fila4)])});
+        if(!secs.length)secs=[['Campañas '+anio,['Fechas','Campaña','Lugar','Detalles'],[['','Sin campañas registradas','','']]]];
+      }else{
+        TIPOS.forEach(t=>{const l=listaEv('esp').filter(e=>e.tipo===t);if(l.length)secs.push([t,['Fechas','Título','Lugar','Detalles'],l.map(e=>[rangoFechas(e.i,e.f),e.n||'',e.lugar||'',e.d||''])])});
+        if(!secs.length)secs=[['Actividades especiales '+anio,['Fechas','Título','Lugar','Detalles'],[['','Sin actividades especiales','','']]]];
+      }
+      try{await pdf(C.tit,sub,secs,nomArchivo(C.tit+' '+anio)+'.pdf',false);msg='PDF listo.'}
+      catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+
+/* --- Servicios semanales (semana de domingo a sábado) --- */
+const domingos=a=>{const l=[];const d=new Date(+a,0,1);d.setDate(d.getDate()+((7-d.getDay())%7));while(d.getFullYear()===+a){l.push(toISO(d));d.setDate(d.getDate()+7)}return l};
+const sbk=(a=anio)=>Datos.leer('actividades.servicios',a)||{sem:{}};
+function svSem(){
+  const ds=domingos(anio);if(AS.sv.sem&&ds.includes(AS.sv.sem))return AS.sv.sem;
+  const h=new Date();if(String(h.getFullYear())===anio){const d=new Date(h.getFullYear(),h.getMonth(),h.getDate());d.setDate(d.getDate()+(7-d.getDay()));const s=toISO(d);if(ds.includes(s))return s}
+  return ds[0];
+}
+function svDatos(sun,a=anio){
+  const s=sbk(a).sem[sun]||{},sb=s.sab||{};
+  return {dom:s.dom||'',lun:s.lun||'',m:Array.from({length:5},(_,i)=>(s.m&&s.m[i])||''),tema:s.tema||'',cita:s.cita||'',jue:s.jue||'',vie:s.vie||'',sab:{t:sb.t==='inv'?'inv':'libre',lugar:sb.lugar||'',fecha:sb.fecha||'',det:sb.det||''}};
+}
+function svLeer(){
+  const g=id=>($(id)?.value||'').trim(),rv=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+  return {dom:g('sv_dom').slice(0,150),lun:g('sv_lun').slice(0,1500),m:[0,1,2,3,4].map(i=>g('sv_m'+i).slice(0,200)),tema:g('sv_tema').slice(0,200),cita:g('sv_cita').slice(0,200),jue:g('sv_jue').slice(0,200),vie:MINS.includes(rv('sv_vie'))?rv('sv_vie'):'',
+   sab:{t:rv('sv_sab')==='inv'?'inv':'libre',lugar:g('sv_slug').slice(0,200),fecha:fValida($('sv_sfec')?.value)?$('sv_sfec').value:'',det:g('sv_sdet').slice(0,1500)}};
+}
+function svGuardar(){
+  if(ro()||!$('sv_form'))return;
+  const sun=svSem(),d=svLeer(),b=sbk();
+  const vacio=!d.dom&&!d.lun&&d.m.every(x=>!x)&&!d.tema&&!d.cita&&!d.jue&&!d.vie&&d.sab.t==='libre'&&!d.sab.lugar&&!d.sab.fecha&&!d.sab.det;
+  if(vacio&&!b.sem[sun])return;
+  if(vacio)delete b.sem[sun];else b.sem[sun]=d;
+  Datos.escribir('actividades.servicios',b);
+}
+function svFilas(sun,s){
+  const f=i=>corta(addDias(sun,i)),pd=x=>x||'Por definir';
+  return [
+   ['DOMINGO',f(0),'Grupos de Crecimiento y Bien Social\nDirige: '+pd(s.dom)],
+   ['LUNES',f(1),s.lun||'Sin programación'],
+   ['MARTES',f(2),'Grupos de Crecimiento\n'+s.m.map((x,i)=>`Grupo ${i+1}: ${pd(x)}`).join('\n')],
+   ['MIÉRCOLES',f(3),'Escuela de Formación de Liderazgo\nTema: '+pd(s.tema)+'\nCita bíblica: '+pd(s.cita)],
+   ['JUEVES',f(4),'Servicio en los hogares\nLugar: '+pd(s.jue)],
+   ['VIERNES',f(5),'Servicio de Ministerio\n'+(s.vie?'Ministerio de '+s.vie:'Por definir')],
+   ['SÁBADO',f(6),s.sab.t==='inv'?'Invitación de otra iglesia\nLugar: '+pd(s.sab.lugar)+'\nFecha: '+(s.sab.fecha?larga(s.sab.fecha):larga(addDias(sun,6)))+(s.sab.det?'\nDetalles: '+s.sab.det:''):'Día libre']];
+}
+function vSv(){
+  const dis=ro()?' disabled':'',ds=domingos(anio),sun=svSem(),s=svDatos(sun),guardadas=sbk().sem;
+  const card=(t,sub,body)=>`<section class="card"><h2>${t}</h2>${sub?`<p class="sub">${sub}</p>`:''}${body}</section>`;
+  const inp=(id,l,v,extra)=>`<label>${l}<input id="${id}" data-sv="1" value="${esc(v)}"${extra||''}${dis}></label>`;
+  return `<label>Semana<select id="svsem">${ds.map(d=>`<option value="${d}"${d===sun?' selected':''}>${guardadas[d]?'✓ ':''}${semanaTxt(d)}</option>`).join('')}</select></label>
+  <p class="sub">✓ = semana con programación guardada. Las semanas van de domingo a sábado.</p>
+  <div id="sv_form">`+
+  card('DOMINGO · '+corta(sun),'Todos los domingos: Grupos de Crecimiento y Bien Social.',inp('sv_dom','Grupo de Crecimiento que dirige este domingo',s.dom,' list="sv_gl" placeholder="Elige o escribe el grupo"')+`<datalist id="sv_gl">${[1,2,3,4,5].map(i=>`<option value="Grupo de Crecimiento ${i}">`).join('')}</datalist>`)+
+  card('LUNES · '+corta(addDias(sun,1)),'',`<label>Programación del día<textarea id="sv_lun" data-sv="1" rows="3"${dis}>${esc(s.lun)}</textarea></label>`)+
+  card('MARTES · '+corta(addDias(sun,2))+' · Grupos de Crecimiento','Escribe dónde se reúne cada grupo.',[0,1,2,3,4].map(i=>inp('sv_m'+i,`Grupo de Crecimiento ${i+1}: lugar o dirección`,s.m[i])).join(''))+
+  card('MIÉRCOLES · '+corta(addDias(sun,3))+' · Escuela de Formación de Liderazgo','',inp('sv_tema','Tema que se va a estudiar',s.tema)+inp('sv_cita','Cita bíblica',s.cita))+
+  card('JUEVES · '+corta(addDias(sun,4))+' · Servicio en los hogares','',inp('sv_jue','Lugar donde se realizará el servicio en el hogar',s.jue))+
+  card('VIERNES · '+corta(addDias(sun,5))+' · Servicio de Ministerio','Elige el ministerio que tiene el servicio este viernes.',
+   MINS.map((m,i)=>`<label><input type="radio" name="sv_vie" data-sv="1" value="${m}"${s.vie===m?' checked':''}${dis}>${i+1}. ${m}</label>`).join('')+`<label><input type="radio" name="sv_vie" data-sv="1" value=""${s.vie===''?' checked':''}${dis}>Sin definir</label>`)+
+  card('SÁBADO · '+corta(addDias(sun,6)),'Día libre mientras no haya invitación de otra iglesia.',
+   `<label><input type="radio" name="sv_sab" data-sv="1" value="libre"${s.sab.t==='libre'?' checked':''}${dis}>Día libre</label><label><input type="radio" name="sv_sab" data-sv="1" value="inv"${s.sab.t==='inv'?' checked':''}${dis}>Invitación de otra iglesia</label>`+
+   inp('sv_slug','Recordatorio de invitación: lugar',s.sab.lugar)+`<label>Fecha<input id="sv_sfec" data-sv="1" type="date" min="${anio}-01-01" max="${anio}-12-31" value="${esc(s.sab.fecha)}"${dis}></label>`+
+   `<label>Detalles de la actividad<textarea id="sv_sdet" data-sv="1" rows="3"${dis}>${esc(s.sab.det)}</textarea></label>`)+
+  `</div><section class="card"><button class="main" data-a="sv|guardar"${dis}>Guardar programación</button><button class="main" data-a="sv|pdf">Descargar PDF de la semana</button><button class="main" data-a="sv|wa">Copiar para WhatsApp</button>${AS.sv.wt?`<textarea rows="10" readonly>${esc(AS.sv.wt)}</textarea>`:''}</section>`;
+}
+async function svPDF(sun){
+  const s=svDatos(sun),doc=new jspdf.jsPDF(),L=x=>String(x??'').replace(/[^\n\x20-\xFF]/g,'');
+  doc.setFont('helvetica','bold').setFontSize(17).text('PROGRAMACIÓN SEMANAL DE SERVICIOS',105,18,{align:'center'});
+  doc.setFontSize(13).text(IGL,105,26,{align:'center'});
+  doc.setFont('helvetica','normal').setFontSize(12).text(semanaTxt(sun),105,34,{align:'center'});
+  doc.autoTable({startY:42,head:[['Día','Fecha','Programación']],body:svFilas(sun,s).map(r=>r.map(L)),theme:'grid',
+   styles:{fontSize:11,cellPadding:3,valign:'top'},headStyles:{fillColor:[21,42,122]},columnStyles:{0:{cellWidth:32,fontStyle:'bold'},1:{cellWidth:34}}});
+  await archivo(nomArchivo('Programación semanal '+larga(sun))+'.pdf',doc.output('blob'));
+}
+ACC.sv=async op=>{
+  try{
+    if($('sv_form'))svGuardar();
+    const sun=svSem();
+    if(op==='guardar'){if(ro()){msg='Este año está cerrado: solo consulta.';return}msg='Programación guardada: '+semanaTxt(sun)+'.'}
+    else if(op==='pdf'){try{await svPDF(sun);msg='PDF listo. Úsalo el domingo para anunciar la programación.'}catch(e){msg='No se pudo descargar el PDF aquí. Revisa tu conexión a internet e inténtalo de nuevo.'}}
+    else if(op==='wa'){
+      AS.sv.wt=`*PROGRAMACIÓN SEMANAL DE SERVICIOS*\n*${IGL}*\n${semanaTxt(sun)}`+svFilas(sun,svDatos(sun)).map(r=>`\n\n*${r[0]} ${r[1]}*\n${r[2]}`).join('');
+      await copiar(AS.sv.wt,'Copiado. Pégalo en WhatsApp.','Copia el texto de abajo y pégalo en WhatsApp.');
+    }
+  }catch(e){msg='No se pudo completar: '+e.message}
+};
+Object.assign(VISTAS,{'actividades.calendario':vCal,'actividades.servicios':vSv,'actividades.campanas':vCamp,'actividades.especiales':vEsp});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='svsem'){svGuardar();AS.sv.sem=t.value;AS.sv.wt='';pintar();return}
+  if(t.dataset.sv){
+    if(['sv_slug','sv_sfec','sv_sdet'].includes(t.id)&&t.value){const r=document.querySelector('input[name="sv_sab"][value="inv"]');if(r)r.checked=true}
+    svGuardar();AS.sv.wt='';return;
+  }
+  if(t.id==='acmes'){AS.camp.mes=+t.value;AS.camp.sel=null;pintar();return}
+  if(t.id==='esptipo'){AS.esp.filtro=t.value;pintar();return}
+  if(t.id==='a_tipo'){AS.esp.f=leerAct('esp');pintar()}
+});
+
+pintar();
+/* uso sin internet: solo cuando la app está en su propia dirección web (no en Claude ni en un APK de archivo) */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.ai|claudeusercontent/.test(location.host)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+</script>
+</body>
+</html>
