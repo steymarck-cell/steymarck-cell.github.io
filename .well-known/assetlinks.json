@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.steymarck_cell.twa",
+        "sha256_cert_fingerprints": ["91:13:3B:E8:9D:F5:7B:A2:F6:7A:01:5F:C8:E0:0F:C2:0B:D4:45:3E:C9:B3:0A:F8:89:1E:D7:5C:BC:39:2B:3D"]
+      }
+    }]
